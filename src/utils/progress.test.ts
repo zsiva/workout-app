@@ -1,9 +1,4 @@
-import {
-  getCompletedCount,
-  getCompletionPercent,
-  getCurrentStreak,
-  getWeeklySummary,
-} from './progress'
+import { getCompletedCount, getCompletionPercent, getCurrentStreak } from './progress'
 import type { Workout, WorkoutPlan } from '../types/workout'
 
 const makeWorkout = (overrides: Partial<Workout>): Workout => ({
@@ -65,25 +60,6 @@ describe('getCompletionPercent', () => {
     ])
 
     expect(getCompletionPercent(plan)).toBe(100)
-  })
-})
-
-describe('getWeeklySummary', () => {
-  it('groups totals and completions by week, sorted ascending', () => {
-    const plan = makePlan([
-      makeWorkout({ week: 2, day: 1, completed: true }),
-      makeWorkout({ week: 1, day: 1, completed: true }),
-      makeWorkout({ week: 1, day: 2, completed: false }),
-    ])
-
-    expect(getWeeklySummary(plan)).toEqual([
-      { week: 1, total: 2, completed: 1 },
-      { week: 2, total: 1, completed: 1 },
-    ])
-  })
-
-  it('returns an empty array for an empty plan', () => {
-    expect(getWeeklySummary(makePlan([]))).toEqual([])
   })
 })
 

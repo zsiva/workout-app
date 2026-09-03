@@ -1,0 +1,60 @@
+import { useState } from 'react'
+import { usePlan } from '../context/PlanContext'
+import { WorkoutPlanView } from './workouts/WorkoutPlanView'
+import { ProgressDashboard } from './workouts/ProgressDashboard'
+import { RacesList } from './races/RacesList'
+import { Button } from './ui/Button'
+import { BottomNav } from './ui/BottomNav'
+
+type Tab = 'dashboard' | 'plan' | 'races'
+
+interface TabConfig {
+  id: Tab
+  label: string
+}
+
+const TABS: TabConfig[] = [
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'plan', label: 'Workout Plan' },
+  { id: 'races', label: 'Races' },
+]
+
+export const AppContent = () => {
+  const { plan, resetPlan } = usePlan()
+  const [activeTab, setActiveTab] = useState<Tab>('dashboard')
+
+  const renderActiveView = () => {
+    if (activeTab === 'dashboard') {
+      if (!plan) {
+        return <p className="text-sm text-slate-500">Create a workout plan to see your progress.</p>
+      }
+
+      return <ProgressDashboard plan={plan} />
+    }
+
+    if (activeTab === 'plan') {
+      return <WorkoutPlanView />
+    }
+
+    return <RacesList />
+  }
+
+  const heading = TABS.find((tab) => tab.id === activeTab)?.label ?? 'Workout Plan'
+
+  return (
+    <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 bg-slate-50 px-4 py-10 pb-24">
+      <header className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-slate-900">{heading}</h1>
+        {plan && activeTab === 'plan' && (
+          <Button variant="ghost" onClick={resetPlan}>
+            Start over
+          </Button>
+        )}
+      </header>
+
+      {renderActiveView()}
+
+      <BottomNav tabs={TABS} activeTab={activeTab} onChange={(id) => setActiveTab(id as Tab)} />
+    </main>
+  )
+}

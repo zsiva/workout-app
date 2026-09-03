@@ -1,11 +1,6 @@
 import type { WorkoutPlan } from '../../types/workout'
 import { ProgressBar } from '../ui/ProgressBar'
-import {
-  getCompletedCount,
-  getCompletionPercent,
-  getCurrentStreak,
-  getWeeklySummary,
-} from '../../utils/progress'
+import { getCompletedCount, getCompletionPercent, getCurrentStreak } from '../../utils/progress'
 
 interface ProgressDashboardProps {
   plan: WorkoutPlan
@@ -14,7 +9,6 @@ interface ProgressDashboardProps {
 export const ProgressDashboard = ({ plan }: ProgressDashboardProps) => {
   const percent = getCompletionPercent(plan)
   const streak = getCurrentStreak(plan)
-  const weeklySummary = getWeeklySummary(plan)
   const completedCount = getCompletedCount(plan)
 
   return (
@@ -29,17 +23,6 @@ export const ProgressDashboard = ({ plan }: ProgressDashboardProps) => {
           <span className="font-semibold text-slate-900">{completedCount}</span> /{' '}
           {plan.workouts.length} completed
         </span>
-      </div>
-
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {weeklySummary.map(({ week, total, completed }) => (
-          <div key={week} className="rounded-lg bg-slate-50 p-2 text-center">
-            <div className="text-xs text-slate-500">Week {week}</div>
-            <div className="text-sm font-semibold text-slate-900">
-              {completed}/{total}
-            </div>
-          </div>
-        ))}
       </div>
     </div>
   )

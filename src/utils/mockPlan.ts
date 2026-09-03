@@ -1,5 +1,10 @@
 import type { Intensity, PlanFormInput, Workout, WorkoutPlan } from '../types/workout'
 
+// Temporary — good enough for mock/local data. Replace with real
+// server-issued IDs once the mock data layer goes away.
+const generateId = (): string =>
+  `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`
+
 const WORKOUT_NAMES = [
   'Easy run',
   'Interval sprints',
@@ -37,7 +42,7 @@ export const generateMockPlan = (input: PlanFormInput): WorkoutPlan => {
       const workoutIntensity = nextIntensity(intensity, index)
 
       workouts.push({
-        id: crypto.randomUUID(),
+        id: generateId(),
         week,
         day,
         name: WORKOUT_NAMES[index % WORKOUT_NAMES.length],
@@ -49,7 +54,7 @@ export const generateMockPlan = (input: PlanFormInput): WorkoutPlan => {
   }
 
   return {
-    id: crypto.randomUUID(),
+    id: generateId(),
     name: `${weeks}-week ${goal} plan`,
     duration: weeks,
     goal,
