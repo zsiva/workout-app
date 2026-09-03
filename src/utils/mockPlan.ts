@@ -17,10 +17,12 @@ const DURATION_BY_INTENSITY: Record<Intensity, number> = {
   high: 55,
 }
 
+const OFFSET_BY_REMAINDER = [0, 1, -1]
+
 const nextIntensity = (base: Intensity, index: number): Intensity => {
   const order: Intensity[] = ['low', 'moderate', 'high']
   const baseIndex = order.indexOf(base)
-  const offset = index % 3 === 0 ? 0 : index % 3 === 1 ? 1 : -1
+  const offset = OFFSET_BY_REMAINDER[index % 3]
   const clamped = Math.min(2, Math.max(0, baseIndex + offset))
   return order[clamped]
 }

@@ -24,7 +24,11 @@ export const PlanForm = ({ onSubmit, isSubmitting, error }: PlanFormProps) => {
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault()
-    if (!goal.trim()) return
+
+    if (!goal.trim()) {
+      return
+    }
+
     onSubmit({ weeks, goal: goal.trim(), intensity, workoutsPerWeek })
   }
 

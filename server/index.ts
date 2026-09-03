@@ -9,6 +9,7 @@ const PORT = Number(process.env.SERVER_PORT ?? 8787)
 const MODEL = process.env.CLAUDE_MODEL ?? 'claude-sonnet-5'
 
 const apiKey = process.env.ANTHROPIC_API_KEY
+
 if (!apiKey) {
   console.error('Missing ANTHROPIC_API_KEY. Add it to .env.local before starting the server.')
   process.exit(1)
@@ -28,7 +29,10 @@ interface PlanFormInput {
 }
 
 const isValidInput = (body: unknown): body is PlanFormInput => {
-  if (typeof body !== 'object' || body === null) return false
+  if (typeof body !== 'object' || body === null) {
+    return false
+  }
+
   const b = body as Record<string, unknown>
   return (
     typeof b.weeks === 'number' &&

@@ -10,6 +10,29 @@ This is a plain Vite SPA — not Next.js. Do not introduce App Router convention
 2. **Clean code over clever code.** Prefer explicit, readable code to compact one-liners that require the reader to pause. No commented-out code, no dead branches, no speculative abstractions for requirements that don't exist yet.
 3. **Simple, single-purpose ("unit") functions.** Every function should do one job and be nameable in a way that describes that job. If a function needs "and" to describe what it does, split it. Pure functions (no side effects, no hidden state) are strongly preferred, especially in `utils/`.
 4. **Every utility is tested.** Anything in `src/utils/` must have a co-located `*.test.ts` file (e.g. `progress.ts` + `progress.test.ts` in the same folder) covering its normal path, its edge cases, and its failure path. A utility function without a test is considered incomplete, not done.
+5. **No nested/chained ternaries.** A single `condition ? a : b` is fine and the preferred way to pick between two values or two bits of JSX (e.g. `isSubmitting ? 'Saving…' : 'Save'`). But never chain one ternary into another (`a ? x : b ? y : z`) — that pattern (three or more branches collapsed into one expression) is hard to scan and must be rewritten as `if`/`else` with early returns, or a small named function/lookup instead. Plain `condition && <X />` for optional rendering (no "else" branch) is unaffected either way.
+6. **Always brace `if` statements, and give them room.** Never write a single-line `if (cond) return` or `if (cond) doThing()` — always use a block, even for one statement:
+   ```ts
+   // Not this
+   if (!goal.trim()) return
+
+   // This
+   if (!goal.trim()) {
+     return
+   }
+   ```
+   Also put a blank line before every `if` statement, unless it is the very first line of its block, and a blank line after its closing `}`, unless it is the last line of its block:
+   ```ts
+   const apiKey = process.env.ANTHROPIC_API_KEY
+
+   if (!apiKey) {
+     console.error('Missing ANTHROPIC_API_KEY. Add it to .env.local before starting the server.')
+     process.exit(1)
+   }
+
+   const anthropic = new Anthropic({ apiKey })
+   ```
+   This applies everywhere — components, utils, and `server/index.ts` alike.
 
 # Component Architecture
 

@@ -15,14 +15,19 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
   const [plan, setPlanState] = useState<WorkoutPlan | null>(() => loadPlan())
 
   useEffect(() => {
-    if (plan) savePlan(plan)
+    if (plan) {
+      savePlan(plan)
+    }
   }, [plan])
 
   const setPlan = (nextPlan: WorkoutPlan) => setPlanState(nextPlan)
 
   const toggleWorkout = (workoutId: string) => {
     setPlanState((current) => {
-      if (!current) return current
+      if (!current) {
+        return current
+      }
+
       return {
         ...current,
         workouts: current.workouts.map((w) =>
@@ -46,6 +51,10 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
 
 export const usePlan = (): PlanContextValue => {
   const context = useContext(PlanContext)
-  if (!context) throw new Error('usePlan must be used within a PlanProvider')
+
+  if (!context) {
+    throw new Error('usePlan must be used within a PlanProvider')
+  }
+
   return context
 }

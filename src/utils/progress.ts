@@ -4,7 +4,10 @@ export const getCompletedCount = (plan: WorkoutPlan): number =>
   plan.workouts.filter((w) => w.completed).length
 
 export const getCompletionPercent = (plan: WorkoutPlan): number => {
-  if (plan.workouts.length === 0) return 0
+  if (plan.workouts.length === 0) {
+    return 0
+  }
+
   return Math.round((getCompletedCount(plan) / plan.workouts.length) * 100)
 }
 
@@ -20,7 +23,11 @@ export const getWeeklySummary = (plan: WorkoutPlan): WeekSummary[] => {
   for (const workout of plan.workouts) {
     const entry = byWeek.get(workout.week) ?? { total: 0, completed: 0 }
     entry.total += 1
-    if (workout.completed) entry.completed += 1
+
+    if (workout.completed) {
+      entry.completed += 1
+    }
+
     byWeek.set(workout.week, entry)
   }
 

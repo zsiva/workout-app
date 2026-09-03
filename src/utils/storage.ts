@@ -4,7 +4,10 @@ const STORAGE_KEY = 'workout-app:plan'
 
 export const loadPlan = (): WorkoutPlan | null => {
   const raw = localStorage.getItem(STORAGE_KEY)
-  if (!raw) return null
+
+  if (!raw) {
+    return null
+  }
 
   try {
     return JSON.parse(raw) as WorkoutPlan
