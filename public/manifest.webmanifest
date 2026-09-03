@@ -1,0 +1,17 @@
+{
+  "name": "Workout Plan",
+  "short_name": "Workouts",
+  "description": "Generate a training plan and track your workouts.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
