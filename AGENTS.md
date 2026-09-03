@@ -12,26 +12,32 @@ This is a plain Vite SPA — not Next.js. Do not introduce App Router convention
 4. **Every utility is tested.** Anything in `src/utils/` must have a co-located `*.test.ts` file (e.g. `progress.ts` + `progress.test.ts` in the same folder) covering its normal path, its edge cases, and its failure path. A utility function without a test is considered incomplete, not done.
 5. **No nested/chained ternaries.** A single `condition ? a : b` is fine and the preferred way to pick between two values or two bits of JSX (e.g. `isSubmitting ? 'Saving…' : 'Save'`). But never chain one ternary into another (`a ? x : b ? y : z`) — that pattern (three or more branches collapsed into one expression) is hard to scan and must be rewritten as `if`/`else` with early returns, or a small named function/lookup instead. Plain `condition && <X />` for optional rendering (no "else" branch) is unaffected either way.
 6. **Always brace `if` statements, and give them room.** Never write a single-line `if (cond) return` or `if (cond) doThing()` — always use a block, even for one statement:
+
    ```ts
    // Not this
-   if (!goal.trim()) return
+   if (!goal.trim()) return;
 
    // This
    if (!goal.trim()) {
-     return
+     return;
    }
    ```
+
    Also put a blank line before every `if` statement, unless it is the very first line of its block, and a blank line after its closing `}`, unless it is the last line of its block:
+
    ```ts
-   const apiKey = process.env.ANTHROPIC_API_KEY
+   const apiKey = process.env.ANTHROPIC_API_KEY;
 
    if (!apiKey) {
-     console.error('Missing ANTHROPIC_API_KEY. Add it to .env.local before starting the server.')
-     process.exit(1)
+     console.error(
+       "Missing ANTHROPIC_API_KEY. Add it to .env.local before starting the server.",
+     );
+     process.exit(1);
    }
 
-   const anthropic = new Anthropic({ apiKey })
+   const anthropic = new Anthropic({ apiKey });
    ```
+
    This applies everywhere — components, utils, and `server/index.ts` alike.
 
 # Component Architecture
@@ -73,3 +79,4 @@ Rules:
 - Plan generation currently uses `src/utils/mockPlan.ts` (local, deterministic, no network) — wired in `App.tsx`. This is intentional for now; do not silently switch it back to the Claude API.
 - The real integration exists but is unused: `src/utils/claudeApi.ts` (client) and `server/index.ts` (Express proxy that keeps `ANTHROPIC_API_KEY` server-side). Never call the Anthropic API directly from client code — always go through the server proxy so the key isn't bundled into client JS.
 - PWA support is currently a static `public/manifest.webmanifest` only — there is no service worker yet, so the app is not offline-capable. If asked to add that, use `vite-plugin-pwa` rather than hand-rolling a service worker.
+- The Races tab reads from `src/data/races.ts`, a hand-curated static list — not a live API call. This is deliberate for now. A live data source will be implemented later.

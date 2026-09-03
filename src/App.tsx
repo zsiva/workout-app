@@ -3,17 +3,19 @@ import { PlanProvider, usePlan } from './context/PlanContext'
 import { PlanForm } from './components/workouts/PlanForm'
 import { WeeklyBreakdown } from './components/workouts/WeeklyBreakdown'
 import { ProgressDashboard } from './components/workouts/ProgressDashboard'
+import { RacesList } from './components/races/RacesList'
 import { Button } from './components/ui/Button'
 import { BottomNav } from './components/ui/BottomNav'
 import { cn } from './utils/cn'
 import { generateMockPlan } from './utils/mockPlan'
 import type { PlanFormInput } from './types/workout'
 
-type Tab = 'dashboard' | 'plan'
+type Tab = 'dashboard' | 'plan' | 'races'
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'plan', label: 'Workout Plan' },
+  { id: 'races', label: 'Races' },
 ]
 
 const AppContent = () => {
@@ -33,7 +35,11 @@ const AppContent = () => {
       return <ProgressDashboard plan={plan} />
     }
 
-    return <WeeklyBreakdown plan={plan} onToggleWorkout={toggleWorkout} />
+    if (activeTab === 'plan') {
+      return <WeeklyBreakdown plan={plan} onToggleWorkout={toggleWorkout} />
+    }
+
+    return <RacesList />
   }
 
   return (
