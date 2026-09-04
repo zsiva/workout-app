@@ -1,4 +1,5 @@
 import type { Intensity, PlanFormInput, Workout, WorkoutPlan } from '../types/workout'
+import { generateScheduleDates } from './scheduleDates'
 
 // Temporary — good enough for mock/local data. Replace with real
 // server-issued IDs once the mock data layer goes away.
@@ -32,8 +33,9 @@ const nextIntensity = (base: Intensity, index: number): Intensity => {
   return order[clamped]
 }
 
-export const generateMockPlan = (input: PlanFormInput): WorkoutPlan => {
+export const generateMockPlan = (input: PlanFormInput, startDate: Date = new Date()): WorkoutPlan => {
   const { weeks, goal, intensity, workoutsPerWeek } = input
+  const dates = generateScheduleDates(startDate, workoutsPerWeek, weeks * workoutsPerWeek)
   const workouts: Workout[] = []
 
   for (let week = 1; week <= weeks; week++) {
@@ -45,6 +47,7 @@ export const generateMockPlan = (input: PlanFormInput): WorkoutPlan => {
         id: generateId(),
         week,
         day,
+        date: dates[index],
         name: WORKOUT_NAMES[index % WORKOUT_NAMES.length],
         duration: DURATION_BY_INTENSITY[workoutIntensity],
         intensity: workoutIntensity,

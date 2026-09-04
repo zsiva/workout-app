@@ -4,6 +4,7 @@ export interface Workout {
   id: string
   week: number
   day: number
+  date?: string
   name: string
   duration: number
   intensity: Intensity

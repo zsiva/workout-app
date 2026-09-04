@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { usePlan } from '../context/PlanContext'
 import { WorkoutPlanView } from './workouts/WorkoutPlanView'
 import { ProgressDashboard } from './workouts/ProgressDashboard'
+import { ActivitiesView } from './activities/ActivitiesView'
 import { RacesList } from './races/RacesList'
 import { Button } from './ui/Button'
 import { BottomNav } from './ui/BottomNav'
 
-type Tab = 'dashboard' | 'plan' | 'races'
+type Tab = 'dashboard' | 'plan' | 'activities' | 'races'
 
 interface TabConfig {
   id: Tab
@@ -16,6 +17,7 @@ interface TabConfig {
 const TABS: TabConfig[] = [
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'plan', label: 'Workout Plan' },
+  { id: 'activities', label: 'Activities' },
   { id: 'races', label: 'Races' },
 ]
 
@@ -34,6 +36,10 @@ export const AppContent = () => {
 
     if (activeTab === 'plan') {
       return <WorkoutPlanView />
+    }
+
+    if (activeTab === 'activities') {
+      return <ActivitiesView />
     }
 
     return <RacesList />

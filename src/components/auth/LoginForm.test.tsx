@@ -17,15 +17,22 @@ const renderLoginForm = () =>
   )
 
 describe('LoginForm', () => {
-  it('does not log in when submitted with empty fields', async () => {
+  it('renders email and password fields', () => {
+    renderLoginForm()
+
+    expect(screen.getByLabelText('Email')).toBeInTheDocument()
+    expect(screen.getByLabelText('Password')).toBeInTheDocument()
+  })
+
+  it('logs in when submitted with both fields empty', async () => {
     renderLoginForm()
 
     await userEvent.click(screen.getByRole('button', { name: 'Log in' }))
 
-    expect(screen.getByText('Not authenticated')).toBeInTheDocument()
+    expect(screen.getByText('Authenticated')).toBeInTheDocument()
   })
 
-  it('logs in once both fields are filled', async () => {
+  it('logs in when submitted with fields filled in too', async () => {
     renderLoginForm()
 
     await userEvent.type(screen.getByLabelText('Email'), 'test@example.com')

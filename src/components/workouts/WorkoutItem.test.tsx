@@ -18,7 +18,7 @@ describe('WorkoutItem', () => {
     render(<WorkoutItem workout={workout} onToggle={jest.fn()} />)
 
     expect(screen.getByText('Easy run')).toBeInTheDocument()
-    expect(screen.getByText('30 min')).toBeInTheDocument()
+    expect(screen.getByText('00:30')).toBeInTheDocument()
     expect(screen.getByRole('checkbox')).not.toBeChecked()
   })
 
@@ -35,5 +35,17 @@ describe('WorkoutItem', () => {
     render(<WorkoutItem workout={{ ...workout, completed: true }} onToggle={jest.fn()} />)
 
     expect(screen.getByRole('checkbox')).toBeChecked()
+  })
+
+  it('shows the formatted date when the workout has one', () => {
+    render(<WorkoutItem workout={{ ...workout, date: '2026-09-04' }} onToggle={jest.fn()} />)
+
+    expect(screen.getByText('04-09-26')).toBeInTheDocument()
+  })
+
+  it('renders without a date when the workout has none', () => {
+    render(<WorkoutItem workout={workout} onToggle={jest.fn()} />)
+
+    expect(screen.queryByText(/\d{2}-\d{2}-\d{2}/)).not.toBeInTheDocument()
   })
 })

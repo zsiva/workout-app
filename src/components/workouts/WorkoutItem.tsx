@@ -1,6 +1,8 @@
 import type { Workout } from '../../types/workout'
 import { Checkbox } from '../ui/Checkbox'
 import { cn } from '../../utils/cn'
+import { formatDate } from '../../utils/formatDate'
+import { formatDuration } from '../../utils/formatDuration'
 
 interface WorkoutItemProps {
   workout: Workout
@@ -28,7 +30,8 @@ export const WorkoutItem = ({ workout, onToggle }: WorkoutItemProps) => (
       className={cn(workout.completed && 'text-slate-400 line-through')}
     />
     <div className="flex items-center gap-2 text-xs">
-      <span className="text-slate-500">{workout.duration} min</span>
+      {workout.date && <span className="text-slate-400">{formatDate(workout.date)}</span>}
+      <span className="text-slate-500">{formatDuration(workout.duration)}</span>
       <span className={cn('rounded-full px-2 py-0.5 font-medium', intensityClasses[workout.intensity])}>
         {workout.intensity}
       </span>

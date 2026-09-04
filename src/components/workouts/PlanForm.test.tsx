@@ -6,9 +6,29 @@ describe('PlanForm', () => {
   it('renders the default field values', () => {
     render(<PlanForm onSubmit={jest.fn()} isSubmitting={false} error={null} />)
 
-    expect(screen.getByLabelText('Duration (weeks)')).toHaveValue(12)
-    expect(screen.getByLabelText('Workouts / week')).toHaveValue(4)
+    expect(screen.getByLabelText('Duration (weeks)')).toHaveValue('12')
+    expect(screen.getByLabelText('Workouts / week')).toHaveValue('4')
     expect(screen.getByLabelText('Intensity')).toHaveValue('moderate')
+  })
+
+  it('does not display a leading zero after clearing and retyping a digit', async () => {
+    render(<PlanForm onSubmit={jest.fn()} isSubmitting={false} error={null} />)
+
+    const weeksField = screen.getByLabelText('Duration (weeks)')
+    await userEvent.clear(weeksField)
+    await userEvent.type(weeksField, '08')
+
+    expect(weeksField).toHaveValue('8')
+  })
+
+  it('ignores non-digit characters typed into a numeric field', async () => {
+    render(<PlanForm onSubmit={jest.fn()} isSubmitting={false} error={null} />)
+
+    const weeksField = screen.getByLabelText('Duration (weeks)')
+    await userEvent.clear(weeksField)
+    await userEvent.type(weeksField, '1e2.5')
+
+    expect(weeksField).toHaveValue('125')
   })
 
   it('does not submit when the goal is empty', async () => {

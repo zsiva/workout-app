@@ -16,6 +16,11 @@ const INTENSITY_OPTIONS: { value: Intensity; label: string }[] = [
   { value: 'high', label: 'High' },
 ]
 
+// type="number" inputs keep showing leading zeros the user typed (e.g. "08")
+// even after state updates to 8 — a native browser quirk, not fixable via
+// React re-renders. Plain text + numeric input mode avoids it entirely.
+const toDigitsOnly = (value: string): string => value.replace(/\D/g, '')
+
 export const PlanForm = ({ onSubmit, isSubmitting, error }: PlanFormProps) => {
   const [weeks, setWeeks] = useState(12)
   const [goal, setGoal] = useState('')
@@ -47,21 +52,27 @@ export const PlanForm = ({ onSubmit, isSubmitting, error }: PlanFormProps) => {
         <Input
           id="weeks"
           label="Duration (weeks)"
-          type="number"
-          min={1}
-          max={52}
+          type="text"
+          inputMode="numeric"
+          pattern="[0-9]*"
           value={weeks}
-          onChange={(e) => setWeeks(Number(e.target.value))}
+          onChange={(e) => {
+            const digits = toDigitsOnly(e.target.value)
+            setWeeks(digits === '' ? 0 : Number(digits))
+          }}
         />
 
         <Input
           id="workoutsPerWeek"
           label="Workouts / week"
-          type="number"
-          min={1}
-          max={14}
+          type="text"
+          inputMode="numeric"
+          pattern="[0-9]*"
           value={workoutsPerWeek}
-          onChange={(e) => setWorkoutsPerWeek(Number(e.target.value))}
+          onChange={(e) => {
+            const digits = toDigitsOnly(e.target.value)
+            setWorkoutsPerWeek(digits === '' ? 0 : Number(digits))
+          }}
         />
       </div>
 

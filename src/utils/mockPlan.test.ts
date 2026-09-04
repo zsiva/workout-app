@@ -52,4 +52,29 @@ describe('generateMockPlan', () => {
     expect(plan.intensity).toBe(baseInput.intensity)
     expect(plan.name).toContain(baseInput.goal)
   })
+
+  it('schedules the first workout on the given start date when it is a Monday', () => {
+    const monday = new Date(2026, 8, 7)
+
+    const plan = generateMockPlan(baseInput, monday)
+
+    expect(plan.workouts[0].date).toBe('2026-09-07')
+  })
+
+  it('schedules 3/week as Mon, Wed, Fri starting from the given date', () => {
+    const monday = new Date(2026, 8, 7)
+
+    const plan = generateMockPlan(baseInput, monday)
+    const week1Dates = plan.workouts.filter((w) => w.week === 1).map((w) => w.date)
+
+    expect(week1Dates).toEqual(['2026-09-07', '2026-09-09', '2026-09-11'])
+  })
+
+  it("uses today's start date as the first workout when it matches the pattern (e.g. starting on a Friday for 3/week)", () => {
+    const friday = new Date(2026, 8, 4)
+
+    const plan = generateMockPlan(baseInput, friday)
+
+    expect(plan.workouts[0].date).toBe('2026-09-04')
+  })
 })
