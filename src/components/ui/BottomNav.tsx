@@ -21,7 +21,7 @@ export const BottomNav = ({ tabs, activeTab, onChange }: BottomNavProps) => (
           onClick={() => onChange(tab.id)}
           aria-current={activeTab === tab.id ? 'page' : undefined}
           className={cn(
-            'flex-1 py-3 text-sm font-medium transition-colors',
+            'flex-1 py-3 text-center text-sm font-medium transition-colors',
             activeTab === tab.id ? 'text-emerald-600' : 'text-slate-500 hover:text-slate-700',
           )}
         >

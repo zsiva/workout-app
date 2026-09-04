@@ -33,7 +33,7 @@ describe('AppContent', () => {
     renderAppContent()
 
     expect(screen.getByRole('button', { name: 'Dashboard' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Workout Plan' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Workouts' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Races' })).toBeInTheDocument()
   })
 
@@ -53,10 +53,10 @@ describe('AppContent', () => {
     expect(screen.getByRole('heading', { name: 'Races' })).toBeInTheDocument()
   })
 
-  it('shows a "Create a plan" button on the Workout Plan tab when there is no plan', async () => {
+  it('shows a "Create a plan" button on the Workouts tab when there is no plan', async () => {
     renderAppContent()
 
-    await userEvent.click(screen.getByRole('button', { name: 'Workout Plan' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Workouts' }))
 
     expect(screen.getByRole('button', { name: 'Create a plan' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Start over' })).not.toBeInTheDocument()
@@ -80,13 +80,13 @@ describe('AppContent', () => {
     expect(screen.getByText('Overall progress')).toBeInTheDocument()
   })
 
-  it('only shows "Start over" on the Workout Plan tab once a plan exists', async () => {
+  it('only shows "Start over" on the Workouts tab once a plan exists', async () => {
     savePlan(samplePlan)
     renderAppContent()
 
     expect(screen.queryByRole('button', { name: 'Start over' })).not.toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('button', { name: 'Workout Plan' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Workouts' }))
     expect(screen.getByRole('button', { name: 'Start over' })).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('button', { name: 'Races' }))
@@ -97,7 +97,7 @@ describe('AppContent', () => {
     savePlan(samplePlan)
     renderAppContent()
 
-    await userEvent.click(screen.getByRole('button', { name: 'Workout Plan' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Workouts' }))
     await userEvent.click(screen.getByRole('button', { name: 'Start over' }))
 
     expect(screen.getByRole('button', { name: 'Create a plan' })).toBeInTheDocument()

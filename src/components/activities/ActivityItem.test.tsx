@@ -14,7 +14,7 @@ describe('ActivityItem', () => {
 
     render(<ActivityItem activity={activity} />)
 
-    expect(screen.getByText('Run')).toBeInTheDocument()
+    expect(screen.getByText('Running')).toBeInTheDocument()
     expect(screen.getByText('04-09-26')).toBeInTheDocument()
     expect(screen.getByText('5.5 km')).toBeInTheDocument()
     expect(screen.getByText('00:30')).toBeInTheDocument()

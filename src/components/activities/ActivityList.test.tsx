@@ -29,7 +29,7 @@ describe('ActivityList', () => {
     )
 
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
-    expect(screen.getByText('Run')).toBeInTheDocument()
-    expect(screen.getByText('Bike')).toBeInTheDocument()
+    expect(screen.getByText('Running')).toBeInTheDocument()
+    expect(screen.getByText('Cycling')).toBeInTheDocument()
   })
 })

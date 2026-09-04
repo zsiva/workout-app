@@ -10,11 +10,11 @@ export interface Activity {
 
 export type ActivityInput = Omit<Activity, 'id'>
 
-export const ACTIVITY_TYPES: { value: ActivityType; label: string }[] = [
-  { value: 'run', label: 'Run' },
-  { value: 'bike', label: 'Bike' },
-  { value: 'swim', label: 'Swim' },
-  { value: 'strength', label: 'Strength' },
-  { value: 'walk', label: 'Walk' },
-  { value: 'other', label: 'Other' },
+export const ACTIVITY_TYPES: { value: ActivityType; label: string; icon: string }[] = [
+  { value: 'run', label: 'Running', icon: '🏃' },
+  { value: 'bike', label: 'Cycling', icon: '🚴' },
+  { value: 'swim', label: 'Swimming', icon: '🏊' },
+  { value: 'walk', label: 'Walking', icon: '🚶' },
+  { value: 'strength', label: 'Strength', icon: '🏋️' },
+  { value: 'other', label: 'Other', icon: '⚡' },
 ]

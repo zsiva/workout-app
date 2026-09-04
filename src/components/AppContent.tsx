@@ -3,6 +3,7 @@ import { usePlan } from '../context/PlanContext'
 import { WorkoutPlanView } from './workouts/WorkoutPlanView'
 import { ProgressDashboard } from './workouts/ProgressDashboard'
 import { ActivitiesView } from './activities/ActivitiesView'
+import { WeeklyStatsCard } from './activities/WeeklyStatsCard'
 import { RacesList } from './races/RacesList'
 import { Button } from './ui/Button'
 import { BottomNav } from './ui/BottomNav'
@@ -16,7 +17,7 @@ interface TabConfig {
 
 const TABS: TabConfig[] = [
   { id: 'dashboard', label: 'Dashboard' },
-  { id: 'plan', label: 'Workout Plan' },
+  { id: 'plan', label: 'Workouts' },
   { id: 'activities', label: 'Activities' },
   { id: 'races', label: 'Races' },
 ]
@@ -27,11 +28,17 @@ export const AppContent = () => {
 
   const renderActiveView = () => {
     if (activeTab === 'dashboard') {
-      if (!plan) {
-        return <p className="text-sm text-slate-500">Create a workout plan to see your progress.</p>
-      }
+      return (
+        <div className="flex flex-col gap-6">
+          {plan ? (
+            <ProgressDashboard plan={plan} />
+          ) : (
+            <p className="text-sm text-slate-500">Create a workout plan to see your progress.</p>
+          )}
 
-      return <ProgressDashboard plan={plan} />
+          <WeeklyStatsCard />
+        </div>
+      )
     }
 
     if (activeTab === 'plan') {
