@@ -87,7 +87,7 @@ export const ActivityForm = ({ onSubmit }: ActivityFormProps) => {
         id="activity-type"
         label="Type"
         value={type}
-        onChange={(e) => setType(e.target.value as ActivityType)}
+        onChange={(value) => setType(value as ActivityType)}
         options={ACTIVITY_TYPES}
       />
 

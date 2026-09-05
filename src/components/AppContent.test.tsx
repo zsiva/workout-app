@@ -37,12 +37,11 @@ describe('AppContent', () => {
     expect(screen.getByRole('button', { name: 'Races' })).toBeInTheDocument()
   })
 
-  it('shows an empty state on Dashboard when there is no plan', () => {
+  it('shows the weekly stats card on Dashboard when there is no plan', () => {
     renderAppContent()
 
-    expect(
-      screen.getByText('Create a workout plan to see your progress.'),
-    ).toBeInTheDocument()
+    expect(screen.getByText('All activities', { exact: false })).toBeInTheDocument()
+    expect(screen.queryByText('Overall progress')).not.toBeInTheDocument()
   })
 
   it('lets Races be reached without ever creating a plan', async () => {

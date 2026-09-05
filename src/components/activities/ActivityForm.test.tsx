@@ -25,7 +25,8 @@ describe('ActivityForm', () => {
 
     await userEvent.type(screen.getByLabelText('Distance (km)'), '5.5')
     await userEvent.type(screen.getByLabelText('Duration (minutes)'), '30')
-    await userEvent.selectOptions(screen.getByLabelText('Type'), 'bike')
+    await userEvent.click(screen.getByLabelText('Type'))
+    await userEvent.click(screen.getByRole('option', { name: 'Cycling' }))
     await userEvent.click(screen.getByRole('button', { name: 'Log activity' }))
 
     expect(onSubmit).toHaveBeenCalledWith(

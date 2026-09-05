@@ -8,7 +8,7 @@ describe('PlanForm', () => {
 
     expect(screen.getByLabelText('Duration (weeks)')).toHaveValue('12')
     expect(screen.getByLabelText('Workouts / week')).toHaveValue('4')
-    expect(screen.getByLabelText('Intensity')).toHaveValue('moderate')
+    expect(screen.getByLabelText('Intensity')).toHaveTextContent('Moderate')
   })
 
   it('does not display a leading zero after clearing and retyping a digit', async () => {

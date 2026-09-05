@@ -80,7 +80,7 @@ export const PlanForm = ({ onSubmit, isSubmitting, error }: PlanFormProps) => {
         id="intensity"
         label="Intensity"
         value={intensity}
-        onChange={(e) => setIntensity(e.target.value as Intensity)}
+        onChange={(value) => setIntensity(value as Intensity)}
         options={INTENSITY_OPTIONS}
       />
 
