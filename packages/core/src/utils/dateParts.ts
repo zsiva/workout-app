@@ -14,26 +14,37 @@ const NAMED_MONTH_DAY_FIRST = /^(\d{1,2})[./\s-]+(\p{L}{3,})\.?(?:[./\s-]+(\d{2}
 // English and Spanish, plus the abbreviations that Portuguese, Italian and
 // German share with them.
 const MONTH_BY_PREFIX: Record<string, number> = {
-  jan: 1, ene: 1, gen: 1,
-  feb: 2, fev: 2,
+  jan: 1,
+  ene: 1,
+  gen: 1,
+  feb: 2,
+  fev: 2,
   mar: 3,
-  apr: 4, abr: 4,
-  may: 5, mai: 5, mag: 5,
-  jun: 6, giu: 6,
-  jul: 7, lug: 7,
-  aug: 8, ago: 8,
-  sep: 9, set: 9,
-  oct: 10, okt: 10, out: 10, ott: 10,
+  apr: 4,
+  abr: 4,
+  may: 5,
+  mai: 5,
+  mag: 5,
+  jun: 6,
+  giu: 6,
+  jul: 7,
+  lug: 7,
+  aug: 8,
+  ago: 8,
+  sep: 9,
+  set: 9,
+  oct: 10,
+  okt: 10,
+  out: 10,
+  ott: 10,
   nov: 11,
-  dec: 12, dic: 12, dez: 12,
+  dec: 12,
+  dic: 12,
+  dez: 12,
 }
 
 const monthFromName = (name: string): number | undefined => {
-  const prefix = name
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .slice(0, 3)
+  const prefix = name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().slice(0, 3)
 
   return MONTH_BY_PREFIX[prefix]
 }
@@ -41,7 +52,8 @@ const monthFromName = (name: string): number | undefined => {
 const toFullYear = (yearCell: string): number =>
   yearCell.length === 2 ? 2000 + Number(yearCell) : Number(yearCell)
 
-const inRange = (day: number, month: number): boolean => month >= 1 && month <= 12 && day >= 1 && day <= 31
+const inRange = (day: number, month: number): boolean =>
+  month >= 1 && month <= 12 && day >= 1 && day <= 31
 
 // Day-first only: 2026-11-22, 22.11.2026, 22/11/26, 22-11, 22-Sep, 05-oct-2026,
 // "18 septiembre". Returns null for anything else or for a day/month that

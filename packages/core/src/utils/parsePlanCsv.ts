@@ -40,25 +40,21 @@ const HAS_LETTER_OR_DIGIT = /[\p{L}\p{N}]/u
 const FIRST_WORD = /^\p{L}+/u
 
 // Temporary, like the other inlined id generators — replace with server ids.
-const generateId = (): string =>
-  `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`
+const generateId = (): string => `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`
 
 // Keeps the text as written (any language) minus icons, extra spaces and
 // symbols — "💪 Fuerza " becomes "Fuerza".
-const toPlainText = (cell: string): string => cell.replace(NON_PLAIN_TEXT, '').replace(/\s+/g, ' ').trim()
+const toPlainText = (cell: string): string =>
+  cell.replace(NON_PLAIN_TEXT, '').replace(/\s+/g, ' ').trim()
 
 const isRestDay = (text: string): boolean => {
-  const firstWord = FIRST_WORD.exec(
-    text
-      .normalize('NFD')
-      .replace(/\p{M}/gu, '')
-      .toLowerCase(),
-  )
+  const firstWord = FIRST_WORD.exec(text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase())
 
   return firstWord !== null && REST_WORDS.has(firstWord[0])
 }
 
-const toLocalDate = (year: number, month: number, day: number): Date => new Date(year, month - 1, day)
+const toLocalDate = (year: number, month: number, day: number): Date =>
+  new Date(year, month - 1, day)
 
 // With no year: the first week start takes whichever year puts it closest to
 // the reference date; each later one stays in the previous year unless that
@@ -73,7 +69,11 @@ const resolveWeekStart = (
   }
 
   if (previous === null) {
-    const reference = toLocalDate(referenceDate.getFullYear(), referenceDate.getMonth() + 1, referenceDate.getDate())
+    const reference = toLocalDate(
+      referenceDate.getFullYear(),
+      referenceDate.getMonth() + 1,
+      referenceDate.getDate(),
+    )
     const candidates = [-1, 0, 1]
       .map((offset) => referenceDate.getFullYear() + offset)
       .filter((candidateYear) => isRealDate(candidateYear, month, day))
@@ -84,7 +84,8 @@ const resolveWeekStart = (
     }
 
     return candidates.reduce((closest, candidate) =>
-      Math.abs(candidate.getTime() - reference.getTime()) < Math.abs(closest.getTime() - reference.getTime())
+      Math.abs(candidate.getTime() - reference.getTime()) <
+      Math.abs(closest.getTime() - reference.getTime())
         ? candidate
         : closest,
     )

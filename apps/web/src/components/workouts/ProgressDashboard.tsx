@@ -1,4 +1,9 @@
-import { type WorkoutPlan, getCompletedCount, getCompletionPercent, getCurrentStreak } from '@workout-app/core'
+import {
+  type WorkoutPlan,
+  getCompletedCount,
+  getCompletionPercent,
+  getCurrentStreak,
+} from '@workout-app/core'
 import { ProgressBar } from '../ui/ProgressBar'
 
 interface ProgressDashboardProps {

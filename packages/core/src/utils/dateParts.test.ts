@@ -32,12 +32,23 @@ describe('parseDateParts', () => {
     expect(parseDateParts(cell)).toEqual(expected)
   })
 
-  it.each(['', 'Inicio', 'Lunes', 'yesterday', '18-Foo', '32-Sep', '0-Sep', '15.13', '32.01', '0.5', '18', '18-', 'Sep-18'])(
-    'returns null for %j',
-    (cell) => {
-      expect(parseDateParts(cell)).toBeNull()
-    },
-  )
+  it.each([
+    '',
+    'Inicio',
+    'Lunes',
+    'yesterday',
+    '18-Foo',
+    '32-Sep',
+    '0-Sep',
+    '15.13',
+    '32.01',
+    '0.5',
+    '18',
+    '18-',
+    'Sep-18',
+  ])('returns null for %j', (cell) => {
+    expect(parseDateParts(cell)).toBeNull()
+  })
 
   it('does not check that the exact calendar date exists', () => {
     expect(parseDateParts('31-Feb')).toEqual({ day: 31, month: 2 })

@@ -1,6 +1,6 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native'
 
-import { Text, View } from '@/components/Themed';
+import { Text, View } from '@/components/Themed'
 
 export default function WorkoutsScreen() {
   return (
@@ -8,7 +8,7 @@ export default function WorkoutsScreen() {
       <Text style={styles.title}>Workouts</Text>
       <Text style={styles.subtitle}>Coming soon.</Text>
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
@@ -26,4 +26,4 @@ const styles = StyleSheet.create({
     fontSize: 14,
     opacity: 0.6,
   },
-});
+})

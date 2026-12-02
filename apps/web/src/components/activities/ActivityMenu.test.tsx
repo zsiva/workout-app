@@ -10,7 +10,10 @@ describe('ActivityMenu', () => {
   it('is closed initially', () => {
     render(<ActivityMenu onDelete={jest.fn()} />)
 
-    expect(screen.getByRole('button', { name: 'Activity options' })).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByRole('button', { name: 'Activity options' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
     expect(screen.queryByRole('menu')).not.toBeInTheDocument()
   })
 
@@ -19,7 +22,10 @@ describe('ActivityMenu', () => {
 
     await openMenu()
 
-    expect(screen.getByRole('button', { name: 'Activity options' })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('button', { name: 'Activity options' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
     expect(screen.getByRole('menuitem', { name: 'Delete' })).toBeInTheDocument()
   })
 

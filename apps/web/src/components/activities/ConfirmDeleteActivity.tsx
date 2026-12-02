@@ -7,7 +7,11 @@ interface ConfirmDeleteActivityProps {
   onCancel: () => void
 }
 
-export const ConfirmDeleteActivity = ({ activity, onConfirm, onCancel }: ConfirmDeleteActivityProps) => {
+export const ConfirmDeleteActivity = ({
+  activity,
+  onConfirm,
+  onCancel,
+}: ConfirmDeleteActivityProps) => {
   const typeLabel = ACTIVITY_TYPES.find((t) => t.value === activity.type)?.label ?? activity.type
 
   return (

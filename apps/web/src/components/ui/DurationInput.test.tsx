@@ -5,7 +5,13 @@ import { DurationInput, type DurationParts } from './DurationInput'
 
 const EMPTY: DurationParts = { hours: '', minutes: '', seconds: '' }
 
-const Harness = ({ initial = EMPTY, onChange }: { initial?: DurationParts; onChange?: (v: DurationParts) => void }) => {
+const Harness = ({
+  initial = EMPTY,
+  onChange,
+}: {
+  initial?: DurationParts
+  onChange?: (v: DurationParts) => void
+}) => {
   const [value, setValue] = useState(initial)
 
   return (

@@ -14,9 +14,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setIsAuthenticated(true)
   }
 
-  return (
-    <AuthContext.Provider value={{ isAuthenticated, login }}>{children}</AuthContext.Provider>
-  )
+  return <AuthContext.Provider value={{ isAuthenticated, login }}>{children}</AuthContext.Provider>
 }
 
 export const useAuth = (): AuthContextValue => {

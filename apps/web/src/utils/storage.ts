@@ -51,7 +51,9 @@ export const loadActivities = (): Activity[] => {
   try {
     const parsed: unknown = JSON.parse(raw)
 
-    return Array.isArray(parsed) ? (parsed as (Activity | LegacyActivity)[]).map(migrateActivity) : []
+    return Array.isArray(parsed)
+      ? (parsed as (Activity | LegacyActivity)[]).map(migrateActivity)
+      : []
   } catch {
     return []
   }

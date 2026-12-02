@@ -83,7 +83,10 @@ describe('PlanImport', () => {
     expect(screen.getByText('Line 2: Unrecognised week start "oops"')).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('button', { name: 'Import plan' }))
-    expect(onImport.mock.calls[0][0].workouts.map((w: { name: string }) => w.name)).toEqual(['5 km', '7 km'])
+    expect(onImport.mock.calls[0][0].workouts.map((w: { name: string }) => w.name)).toEqual([
+      '5 km',
+      '7 km',
+    ])
   })
 
   it('says so when the file has no workouts, and cannot be imported', async () => {

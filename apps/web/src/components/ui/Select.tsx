@@ -1,38 +1,30 @@
-import { useId, useRef, useState } from "react";
-import { useDismiss } from "../../hooks/useDismiss";
-import { cn } from "../../utils/cn";
+import { useId, useRef, useState } from 'react'
+import { useDismiss } from '../../hooks/useDismiss'
+import { cn } from '../../utils/cn'
 
 interface SelectOption {
-  value: string;
-  label: string;
+  value: string
+  label: string
 }
 
 interface SelectProps {
-  label: string;
-  id?: string;
-  value: string;
-  onChange: (value: string) => void;
-  options: SelectOption[];
-  className?: string;
+  label: string
+  id?: string
+  value: string
+  onChange: (value: string) => void
+  options: SelectOption[]
+  className?: string
 }
 
-export const Select = ({
-  label,
-  id,
-  value,
-  onChange,
-  options,
-  className,
-}: SelectProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const generatedId = useId();
-  const selectId = id ?? generatedId;
+export const Select = ({ label, id, value, onChange, options, className }: SelectProps) => {
+  const [isOpen, setIsOpen] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const generatedId = useId()
+  const selectId = id ?? generatedId
 
-  useDismiss(containerRef, isOpen, () => setIsOpen(false));
+  useDismiss(containerRef, isOpen, () => setIsOpen(false))
 
-  const selectedLabel =
-    options.find((option) => option.value === value)?.label ?? "";
+  const selectedLabel = options.find((option) => option.value === value)?.label ?? ''
 
   return (
     <div className="flex flex-col gap-1" ref={containerRef}>
@@ -48,7 +40,7 @@ export const Select = ({
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           className={cn(
-            "flex w-full items-center justify-between rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm text-slate-900 focus:border-emerald-500 focus:outline-none",
+            'flex w-full items-center justify-between rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm text-slate-900 focus:border-emerald-500 focus:outline-none',
             className,
           )}
         >
@@ -79,13 +71,12 @@ export const Select = ({
                 role="option"
                 aria-selected={option.value === value}
                 onClick={() => {
-                  onChange(option.value);
-                  setIsOpen(false);
+                  onChange(option.value)
+                  setIsOpen(false)
                 }}
                 className={cn(
-                  "cursor-pointer px-3 py-2 text-sm text-slate-900 hover:bg-emerald-50",
-                  option.value === value &&
-                    "bg-emerald-50 font-medium text-emerald-700",
+                  'cursor-pointer px-3 py-2 text-sm text-slate-900 hover:bg-emerald-50',
+                  option.value === value && 'bg-emerald-50 font-medium text-emerald-700',
                 )}
               >
                 {option.label}
@@ -95,5 +86,5 @@ export const Select = ({
         )}
       </div>
     </div>
-  );
-};
+  )
+}

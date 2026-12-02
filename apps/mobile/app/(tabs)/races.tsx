@@ -1,7 +1,7 @@
-import { FlatList, StyleSheet } from 'react-native';
-import { races, type Race } from '@workout-app/core';
+import { FlatList, StyleSheet } from 'react-native'
+import { races, type Race } from '@workout-app/core'
 
-import { Text, View } from '@/components/Themed';
+import { Text, View } from '@/components/Themed'
 
 const RaceRow = ({ race }: { race: Race }) => (
   <View style={styles.row}>
@@ -10,7 +10,7 @@ const RaceRow = ({ race }: { race: Race }) => (
       {race.date} · {race.location}
     </Text>
   </View>
-);
+)
 
 export default function RacesScreen() {
   return (
@@ -25,7 +25,7 @@ export default function RacesScreen() {
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
@@ -57,4 +57,4 @@ const styles = StyleSheet.create({
     height: StyleSheet.hairlineWidth,
     backgroundColor: '#00000022',
   },
-});
+})

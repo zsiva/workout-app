@@ -8,7 +8,7 @@ const OPTIONS = [
 ]
 
 describe('Select', () => {
-  it('shows the selected option\'s label', () => {
+  it("shows the selected option's label", () => {
     render(<Select label="Type" value="bike" onChange={() => {}} options={OPTIONS} />)
 
     expect(screen.getByText('Cycling')).toBeInTheDocument()

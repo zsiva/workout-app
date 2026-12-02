@@ -9,7 +9,9 @@ describe('readCsvRows', () => {
   })
 
   it('splits semicolon-separated text, leaving decimal commas alone', () => {
-    expect(readCsvRows('22.11;6,05;0:42:12')).toEqual([{ line: 1, cells: ['22.11', '6,05', '0:42:12'] }])
+    expect(readCsvRows('22.11;6,05;0:42:12')).toEqual([
+      { line: 1, cells: ['22.11', '6,05', '0:42:12'] },
+    ])
   })
 
   it('splits comma-separated text', () => {
@@ -34,7 +36,11 @@ describe('readCsvRows', () => {
   })
 
   it('detects the delimiter from the first two lines, so a delimiter-free header is fine', () => {
-    expect(readCsvRows('Date Distance Time\n22.11\t5\t0:30:00')[1].cells).toEqual(['22.11', '5', '0:30:00'])
+    expect(readCsvRows('Date Distance Time\n22.11\t5\t0:30:00')[1].cells).toEqual([
+      '22.11',
+      '5',
+      '0:30:00',
+    ])
   })
 
   it('ignores a leading byte-order mark', () => {

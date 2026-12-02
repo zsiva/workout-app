@@ -55,7 +55,10 @@ describe('PaceChartCard', () => {
   it('labels the y-axis with round pace gridlines that cover the data', () => {
     // 6:00 and 6:12 per km
     render(
-      <PaceChartCard activities={[run('2026-03-10', 10, 60, 'a'), run('2026-03-12', 10, 62, 'b')]} year={2026} />,
+      <PaceChartCard
+        activities={[run('2026-03-10', 10, 60, 'a'), run('2026-03-12', 10, 62, 'b')]}
+        year={2026}
+      />,
     )
 
     expect(screen.getByText('6:00')).toBeInTheDocument()
@@ -64,7 +67,10 @@ describe('PaceChartCard', () => {
 
   it('draws a line for several runs and a single dot for one run', () => {
     const { container, rerender } = render(
-      <PaceChartCard activities={[run('2026-03-10', 10, 60, 'a'), run('2026-03-12', 10, 62, 'b')]} year={2026} />,
+      <PaceChartCard
+        activities={[run('2026-03-10', 10, 60, 'a'), run('2026-03-12', 10, 62, 'b')]}
+        year={2026}
+      />,
     )
 
     expect(container.querySelector('polyline')).toBeInTheDocument()

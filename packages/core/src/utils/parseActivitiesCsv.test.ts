@@ -54,9 +54,12 @@ describe('parseActivitiesCsv', () => {
     })
 
     it('skips a header row case-insensitively', () => {
-      const { activities, errors } = parseActivitiesCsv('DATE,Distance,Time,Type\n22.11,6.05,0:42:12,run', {
-        referenceDate,
-      })
+      const { activities, errors } = parseActivitiesCsv(
+        'DATE,Distance,Time,Type\n22.11,6.05,0:42:12,run',
+        {
+          referenceDate,
+        },
+      )
 
       expect(errors).toEqual([])
       expect(activities).toHaveLength(1)
@@ -72,9 +75,12 @@ describe('parseActivitiesCsv', () => {
     })
 
     it('handles Windows and old-Mac line endings', () => {
-      const { activities } = parseActivitiesCsv('22.11,6.05,0:42:12\r\n23.11,5,0:30:00\r24.11,4,0:20:00', {
-        referenceDate,
-      })
+      const { activities } = parseActivitiesCsv(
+        '22.11,6.05,0:42:12\r\n23.11,5,0:30:00\r24.11,4,0:20:00',
+        {
+          referenceDate,
+        },
+      )
 
       expect(activities).toHaveLength(3)
     })
@@ -89,13 +95,19 @@ describe('parseActivitiesCsv', () => {
 
     it('returns nothing for empty or whitespace-only input', () => {
       expect(parseActivitiesCsv('', { referenceDate })).toEqual({ activities: [], errors: [] })
-      expect(parseActivitiesCsv('  \n\n  ', { referenceDate })).toEqual({ activities: [], errors: [] })
+      expect(parseActivitiesCsv('  \n\n  ', { referenceDate })).toEqual({
+        activities: [],
+        errors: [],
+      })
     })
 
     it('ignores blank lines and delimiter-only rows', () => {
-      const { activities, errors } = parseActivitiesCsv('22.11,6.05,0:42:12\n\n,,,\n23.11,5,0:30:00', {
-        referenceDate,
-      })
+      const { activities, errors } = parseActivitiesCsv(
+        '22.11,6.05,0:42:12\n\n,,,\n23.11,5,0:30:00',
+        {
+          referenceDate,
+        },
+      )
 
       expect(errors).toEqual([])
       expect(activities).toHaveLength(2)
@@ -154,12 +166,17 @@ describe('parseActivitiesCsv', () => {
       expect(parseDistance('10')).toBe(10)
     })
 
-    it.each(['0', '0,0', '-5', 'abc', '', '5km', '1,2,3'])('rejects the invalid distance %j', (cell) => {
-      const { activities, errors } = parseActivitiesCsv(`22.11\t${cell}\t0:30:00`, { referenceDate })
+    it.each(['0', '0,0', '-5', 'abc', '', '5km', '1,2,3'])(
+      'rejects the invalid distance %j',
+      (cell) => {
+        const { activities, errors } = parseActivitiesCsv(`22.11\t${cell}\t0:30:00`, {
+          referenceDate,
+        })
 
-      expect(activities).toEqual([])
-      expect(errors[0].message).toContain('Invalid distance')
-    })
+        expect(activities).toEqual([])
+        expect(errors[0].message).toContain('Invalid distance')
+      },
+    )
   })
 
   describe('total time', () => {
@@ -218,9 +235,13 @@ describe('parseActivitiesCsv', () => {
 
   describe('error reporting', () => {
     it('keeps valid rows and reports bad ones with their 1-based line numbers', () => {
-      const text = ['Date,Distance,Time', '22.11,6.05,0:42:12', '', 'oops,5,0:30:00', '27.11,5.5,0:36:35'].join(
-        '\n',
-      )
+      const text = [
+        'Date,Distance,Time',
+        '22.11,6.05,0:42:12',
+        '',
+        'oops,5,0:30:00',
+        '27.11,5.5,0:36:35',
+      ].join('\n')
 
       const { activities, errors } = parseActivitiesCsv(text, { referenceDate })
 

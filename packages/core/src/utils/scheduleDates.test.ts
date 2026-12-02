@@ -47,13 +47,7 @@ describe('generateScheduleDates', () => {
   it('schedules every weekday for 5/week', () => {
     const dates = generateScheduleDates(monday, 5, 5)
 
-    expect(dates).toEqual([
-      '2026-09-07',
-      '2026-09-08',
-      '2026-09-09',
-      '2026-09-10',
-      '2026-09-11',
-    ])
+    expect(dates).toEqual(['2026-09-07', '2026-09-08', '2026-09-09', '2026-09-10', '2026-09-11'])
   })
 
   it('falls back to a repeating pattern for counts without a curated schedule', () => {

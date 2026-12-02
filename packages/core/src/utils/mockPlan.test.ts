@@ -42,7 +42,9 @@ describe('generateMockPlan', () => {
       expect(['low', 'moderate', 'high']).toContain(workout.intensity)
       // Generated workouts always carry an intensity (asserted just above);
       // it's only optional in the type because imported plans may omit it.
-      expect(workout.duration).toBe(durationByIntensity[workout.intensity as keyof typeof durationByIntensity])
+      expect(workout.duration).toBe(
+        durationByIntensity[workout.intensity as keyof typeof durationByIntensity],
+      )
     }
   })
 

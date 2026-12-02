@@ -26,7 +26,11 @@ const HEADER_FIRST_CELL = /^date\b/i
 const MAX_YEARS_BACK = 8
 
 const resolveYearlessDate = (day: number, month: number, referenceDate: Date): string | null => {
-  const today = new Date(referenceDate.getFullYear(), referenceDate.getMonth(), referenceDate.getDate())
+  const today = new Date(
+    referenceDate.getFullYear(),
+    referenceDate.getMonth(),
+    referenceDate.getDate(),
+  )
 
   for (let year = today.getFullYear(); year > today.getFullYear() - MAX_YEARS_BACK; year--) {
     if (isRealDate(year, month, day) && new Date(year, month - 1, day) <= today) {

@@ -34,7 +34,9 @@ describe('ActivityForm', () => {
     // when a toISOString()-based default shows the wrong day. (In UTC itself
     // the two can't differ, so this can't fail there.)
     const nearLocalMidnight = (): Date =>
-      new Date().getTimezoneOffset() < 0 ? new Date(2026, 11, 2, 0, 30) : new Date(2026, 11, 2, 23, 30)
+      new Date().getTimezoneOffset() < 0
+        ? new Date(2026, 11, 2, 0, 30)
+        : new Date(2026, 11, 2, 23, 30)
 
     beforeEach(() => {
       jest.useFakeTimers()

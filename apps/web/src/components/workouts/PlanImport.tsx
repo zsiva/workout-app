@@ -35,7 +35,8 @@ export const PlanImport = ({ onImport }: PlanImportProps) => {
   }
 
   const plan = preview?.plan ?? null
-  const dates = plan?.workouts.map((workout) => workout.date).filter((date) => date !== undefined) ?? []
+  const dates =
+    plan?.workouts.map((workout) => workout.date).filter((date) => date !== undefined) ?? []
   const sampleWorkouts = plan?.workouts.slice(0, SAMPLE_ROWS_SHOWN) ?? []
   const hiddenWorkoutCount = plan ? plan.workouts.length - sampleWorkouts.length : 0
 
@@ -78,7 +79,9 @@ export const PlanImport = ({ onImport }: PlanImportProps) => {
               <ul className="flex flex-col gap-1 rounded-lg bg-slate-50 p-3 text-xs text-slate-700">
                 {sampleWorkouts.map((workout) => (
                   <li key={workout.id} className="flex gap-3">
-                    <span className="shrink-0 text-slate-400">{workout.date && formatDate(workout.date)}</span>
+                    <span className="shrink-0 text-slate-400">
+                      {workout.date && formatDate(workout.date)}
+                    </span>
                     <span>{workout.name}</span>
                   </li>
                 ))}

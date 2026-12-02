@@ -9,13 +9,19 @@ const input = (overrides: Partial<ActivityInput> = {}): ActivityInput => ({
   ...overrides,
 })
 
-const existing = (overrides: Partial<ActivityInput> = {}): Activity => ({ id: 'a1', ...input(overrides) })
+const existing = (overrides: Partial<ActivityInput> = {}): Activity => ({
+  id: 'a1',
+  ...input(overrides),
+})
 
 describe('excludeDuplicateActivities', () => {
   it('keeps everything when nothing matches', () => {
     const incoming = [input(), input({ date: '2026-11-23' })]
 
-    expect(excludeDuplicateActivities([], incoming)).toEqual({ activities: incoming, duplicateCount: 0 })
+    expect(excludeDuplicateActivities([], incoming)).toEqual({
+      activities: incoming,
+      duplicateCount: 0,
+    })
   })
 
   it('drops an incoming activity that matches an existing one on all four fields', () => {
@@ -43,7 +49,10 @@ describe('excludeDuplicateActivities', () => {
   })
 
   it('counts both existing-match and in-batch duplicates', () => {
-    const result = excludeDuplicateActivities([existing()], [input(), input({ date: '2026-12-01' }), input({ date: '2026-12-01' })])
+    const result = excludeDuplicateActivities(
+      [existing()],
+      [input(), input({ date: '2026-12-01' }), input({ date: '2026-12-01' })],
+    )
 
     expect(result.activities).toEqual([input({ date: '2026-12-01' })])
     expect(result.duplicateCount).toBe(2)
@@ -60,6 +69,9 @@ describe('excludeDuplicateActivities', () => {
   })
 
   it('handles empty input', () => {
-    expect(excludeDuplicateActivities([existing()], [])).toEqual({ activities: [], duplicateCount: 0 })
+    expect(excludeDuplicateActivities([existing()], [])).toEqual({
+      activities: [],
+      duplicateCount: 0,
+    })
   })
 })

@@ -199,7 +199,9 @@ describe('ActivitiesView', () => {
     it('shows the empty state after deleting the last activity', async () => {
       localStorage.setItem(
         'workout-app:activities',
-        JSON.stringify([{ id: 'a1', date: '2026-11-27', distanceKm: 5, durationSeconds: 1800, type: 'run' }]),
+        JSON.stringify([
+          { id: 'a1', date: '2026-11-27', distanceKm: 5, durationSeconds: 1800, type: 'run' },
+        ]),
       )
       render(<ActivitiesView />)
 

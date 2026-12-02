@@ -1,12 +1,12 @@
-import { StyleSheet } from 'react-native';
-import { formatDurationSeconds, getLast7DaysStats } from '@workout-app/core';
+import { StyleSheet } from 'react-native'
+import { formatDurationSeconds, getLast7DaysStats } from '@workout-app/core'
 
-import { Text, View } from '@/components/Themed';
+import { Text, View } from '@/components/Themed'
 
 export default function DashboardScreen() {
   // No local persistence wired up on mobile yet — this proves the shared
   // @workout-app/core logic runs inside the RN bundle, not real activity data.
-  const { totalDistanceKm, totalDurationSeconds } = getLast7DaysStats([]);
+  const { totalDistanceKm, totalDurationSeconds } = getLast7DaysStats([])
 
   return (
     <View style={styles.container}>
@@ -20,7 +20,7 @@ export default function DashboardScreen() {
         </View>
       </View>
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
@@ -54,4 +54,4 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: '600',
   },
-});
+})

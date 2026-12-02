@@ -41,7 +41,9 @@ export const WeeklyStatsCard = ({ activities }: WeeklyStatsCardProps) => {
         </p>
 
         <div>
-          <p className="text-lg font-semibold text-slate-900">{formatDurationSeconds(totalDurationSeconds)}</p>
+          <p className="text-lg font-semibold text-slate-900">
+            {formatDurationSeconds(totalDurationSeconds)}
+          </p>
           <p className="text-xs text-slate-400">Total time</p>
         </div>
       </div>

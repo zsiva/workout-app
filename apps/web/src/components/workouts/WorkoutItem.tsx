@@ -33,7 +33,12 @@ export const WorkoutItem = ({ workout, onToggle }: WorkoutItemProps) => (
         <span className="text-slate-500">{formatDuration(workout.duration)}</span>
       )}
       {workout.intensity && (
-        <span className={cn('rounded-full px-2 py-0.5 font-medium', intensityClasses[workout.intensity])}>
+        <span
+          className={cn(
+            'rounded-full px-2 py-0.5 font-medium',
+            intensityClasses[workout.intensity],
+          )}
+        >
           {workout.intensity}
         </span>
       )}

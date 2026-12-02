@@ -8,7 +8,7 @@ const referenceDate = new Date(2026, 11, 1)
 const SAMPLE = [
   'Inicio\tLunes\tMartes\tMiércoles\tJueves\tViernes\tSábado\tDomingo',
   '18-Sep\t—\t—\t—\t—\t4 km \tDescanso\t6 km Z2',
-  "21-Sep\t💪 Fuerza\t5 km Z2\t🧗 Escalada \t6 km Z2\t🧗 Escalada \t4 km Z2\t10 km Z2",
+  '21-Sep\t💪 Fuerza\t5 km Z2\t🧗 Escalada \t6 km Z2\t🧗 Escalada \t4 km Z2\t10 km Z2',
   "28-Sep\t💪 Fuerza\t4.5km \t🏊 Natación 30–40'\t5.5 km Z2\t5 km\tDescanso\t7.5 km ",
   "05-oct\t🏊 Natación 30–45'\t7 km — 3×1 km @ 6:15–6:25\t🧗 Escalada \t6 km Z2\t🧗 Escalada \t5 km Z2\t⭐ 17–18 km Z2",
   "12-oct\t💪 Fuerza ligera\t6 km — 3×1 km @ 6:10–6:20\t🏊 Natación 25–35' suave\t5 km Z2\t🧗 Escalada \t4 km muy suave\t🏁 Carrera 6 km",
@@ -145,15 +145,23 @@ describe('parsePlanCsv — language and text handling', () => {
     expect(parse(text).restDayCount).toBe(2)
   })
 
-  it.each(['Descanso', 'DESCANSO', 'descanso activo', 'Pausa', 'Pause', 'Rest', 'Repos', 'Ruhetag', 'Riposo', '😴 Descanso'])(
-    'treats %j as a rest day',
-    (cell) => {
-      const result = parse(`21-Sep\t${cell}\t5 km`)
+  it.each([
+    'Descanso',
+    'DESCANSO',
+    'descanso activo',
+    'Pausa',
+    'Pause',
+    'Rest',
+    'Repos',
+    'Ruhetag',
+    'Riposo',
+    '😴 Descanso',
+  ])('treats %j as a rest day', (cell) => {
+    const result = parse(`21-Sep\t${cell}\t5 km`)
 
-      expect(result.plan?.workouts.map((w) => w.name)).toEqual(['5 km'])
-      expect(result.restDayCount).toBe(1)
-    },
-  )
+    expect(result.plan?.workouts.map((w) => w.name)).toEqual(['5 km'])
+    expect(result.restDayCount).toBe(1)
+  })
 
   it('ignores accents when matching rest words', () => {
     expect(parse('21-Sep\tDéscanso\t5 km').restDayCount).toBe(1)
@@ -169,12 +177,15 @@ describe('parsePlanCsv — language and text handling', () => {
     expect(result.restDayCount).toBe(1)
   })
 
-  it.each(['—', '–', '-', '', '   ', '🙂', '💪', '...'])('adds nothing for the blank-looking cell %j', (cell) => {
-    const result = parse(`21-Sep\t${cell}\t5 km`)
+  it.each(['—', '–', '-', '', '   ', '🙂', '💪', '...'])(
+    'adds nothing for the blank-looking cell %j',
+    (cell) => {
+      const result = parse(`21-Sep\t${cell}\t5 km`)
 
-    expect(result.plan?.workouts.map((w) => w.name)).toEqual(['5 km'])
-    expect(result.restDayCount).toBe(0)
-  })
+      expect(result.plan?.workouts.map((w) => w.name)).toEqual(['5 km'])
+      expect(result.restDayCount).toBe(0)
+    },
+  )
 
   it('keeps non-Latin text', () => {
     expect(parse('21-Sep\t朝ラン 5 km\tПробежка 6 km').plan?.workouts.map((w) => w.name)).toEqual([
@@ -184,11 +195,17 @@ describe('parsePlanCsv — language and text handling', () => {
   })
 
   it('collapses extra whitespace', () => {
-    expect(parse('21-Sep\t  5   km \t 6 km').plan?.workouts.map((w) => w.name)).toEqual(['5 km', '6 km'])
+    expect(parse('21-Sep\t  5   km \t 6 km').plan?.workouts.map((w) => w.name)).toEqual([
+      '5 km',
+      '6 km',
+    ])
   })
 
   it('strips skin-tone and joined emoji', () => {
-    expect(parse('21-Sep\t🏃🏽‍♀️ Carrera\t🏋️ Pesas').plan?.workouts.map((w) => w.name)).toEqual(['Carrera', 'Pesas'])
+    expect(parse('21-Sep\t🏃🏽‍♀️ Carrera\t🏋️ Pesas').plan?.workouts.map((w) => w.name)).toEqual([
+      'Carrera',
+      'Pesas',
+    ])
   })
 })
 
@@ -207,7 +224,11 @@ describe('parsePlanCsv — dates', () => {
     const text = ['28-Dec\t5 km', '04-Jan\t6 km', '11-Jan\t7 km'].join('\n')
     const result = parse(text, { referenceDate: new Date(2026, 11, 20) })
 
-    expect(result.plan?.workouts.map((w) => w.date)).toEqual(['2026-12-28', '2027-01-04', '2027-01-11'])
+    expect(result.plan?.workouts.map((w) => w.date)).toEqual([
+      '2026-12-28',
+      '2027-01-04',
+      '2027-01-11',
+    ])
   })
 
   it('honours an explicit year', () => {
@@ -254,7 +275,12 @@ describe('parsePlanCsv — file layout', () => {
   })
 
   it('skips a header row in any language', () => {
-    for (const header of ['Inicio\tLunes\tMartes', 'Week of\tMon\tTue', 'Semaine\tLun\tMar', '開始\t月\t火']) {
+    for (const header of [
+      'Inicio\tLunes\tMartes',
+      'Week of\tMon\tTue',
+      'Semaine\tLun\tMar',
+      '開始\t月\t火',
+    ]) {
       const result = parse(`${header}\n21-Sep\t5 km\t6 km`)
 
       expect(result.errors).toEqual([])

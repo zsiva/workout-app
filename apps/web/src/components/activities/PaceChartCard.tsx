@@ -18,7 +18,10 @@ const PLOT_WIDTH = WIDTH - PADDING.left - PADDING.right
 const PLOT_HEIGHT = HEIGHT - PADDING.top - PADDING.bottom
 const BASELINE_Y = PADDING.top + PLOT_HEIGHT
 
-export const PaceChartCard = ({ activities, year = new Date().getFullYear() }: PaceChartCardProps) => {
+export const PaceChartCard = ({
+  activities,
+  year = new Date().getFullYear(),
+}: PaceChartCardProps) => {
   const series = getRunningPaceSeries(activities, year)
 
   if (series.length === 0) {
@@ -35,11 +38,16 @@ export const PaceChartCard = ({ activities, year = new Date().getFullYear() }: P
   // Points are spaced evenly by run, not by calendar date. Slower paces sit
   // higher on the chart, faster ones lower.
   const toX = (index: number): number =>
-    series.length === 1 ? PADDING.left + PLOT_WIDTH / 2 : PADDING.left + (index / (series.length - 1)) * PLOT_WIDTH
+    series.length === 1
+      ? PADDING.left + PLOT_WIDTH / 2
+      : PADDING.left + (index / (series.length - 1)) * PLOT_WIDTH
   const toY = (paceSecondsPerKm: number): number =>
     BASELINE_Y - ((paceSecondsPerKm - min) / (max - min)) * PLOT_HEIGHT
 
-  const coordinates = series.map((point, index) => ({ x: toX(index), y: toY(point.paceSecondsPerKm) }))
+  const coordinates = series.map((point, index) => ({
+    x: toX(index),
+    y: toY(point.paceSecondsPerKm),
+  }))
   const linePoints = coordinates.map(({ x, y }) => `${x},${y}`).join(' ')
   const areaPath = [
     `M ${coordinates[0].x},${BASELINE_Y}`,
@@ -54,7 +62,9 @@ export const PaceChartCard = ({ activities, year = new Date().getFullYear() }: P
   return (
     <div className="rounded-xl bg-white p-6 shadow-sm">
       <p className="text-sm font-semibold text-slate-900">Running pace {year}</p>
-      <p className="text-xs text-slate-400">min/km · {series.length === 1 ? '1 run' : `${series.length} runs`}</p>
+      <p className="text-xs text-slate-400">
+        min/km · {series.length === 1 ? '1 run' : `${series.length} runs`}
+      </p>
 
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -99,11 +109,21 @@ export const PaceChartCard = ({ activities, year = new Date().getFullYear() }: P
           <circle cx={coordinates[0].x} cy={coordinates[0].y} r={4} className="fill-emerald-500" />
         )}
 
-        <text x={PADDING.left} y={HEIGHT - 6} textAnchor="start" className="fill-slate-400 text-[10px]">
+        <text
+          x={PADDING.left}
+          y={HEIGHT - 6}
+          textAnchor="start"
+          className="fill-slate-400 text-[10px]"
+        >
           {firstDate}
         </text>
         {series.length > 1 && (
-          <text x={WIDTH - PADDING.right} y={HEIGHT - 6} textAnchor="end" className="fill-slate-400 text-[10px]">
+          <text
+            x={WIDTH - PADDING.right}
+            y={HEIGHT - 6}
+            textAnchor="end"
+            className="fill-slate-400 text-[10px]"
+          >
             {lastDate}
           </text>
         )}

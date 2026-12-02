@@ -57,7 +57,11 @@ export const ActivityImport = ({ existingActivities, onImport }: ActivityImportP
   }
 
   const newCount = preview?.newActivities.length ?? 0
-  const isEmptyFile = preview !== null && newCount === 0 && preview.duplicateCount === 0 && preview.errors.length === 0
+  const isEmptyFile =
+    preview !== null &&
+    newCount === 0 &&
+    preview.duplicateCount === 0 &&
+    preview.errors.length === 0
 
   return (
     <div className="flex flex-col gap-4 rounded-xl bg-white p-6 shadow-sm">
@@ -105,7 +109,8 @@ export const ActivityImport = ({ existingActivities, onImport }: ActivityImportP
           {preview.errors.length > 0 && (
             <div className="flex flex-col gap-1">
               <p className="font-medium text-red-600">
-                {preview.errors.length === 1 ? '1 row' : `${preview.errors.length} rows`} can’t be imported
+                {preview.errors.length === 1 ? '1 row' : `${preview.errors.length} rows`} can’t be
+                imported
               </p>
               <ul className="max-h-32 overflow-y-auto rounded-lg bg-red-50 p-3 text-xs text-red-700">
                 {preview.errors.map((error) => (

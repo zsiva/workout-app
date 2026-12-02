@@ -40,7 +40,10 @@ export const ActivityItem = ({ activity, onDelete }: ActivityItemProps) => {
   return (
     <li className="relative rounded-2xl border border-slate-200 bg-white py-4 pr-4 pl-6 shadow-sm">
       {/* Clipped in its own layer so the card itself doesn't clip the ⋮ menu. */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"
+        aria-hidden="true"
+      >
         <span className="absolute inset-y-0 left-0 w-2 bg-emerald-600" />
       </div>
 

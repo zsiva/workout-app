@@ -25,7 +25,10 @@ export const getRunningPaceSeries = (activities: Activity[], year: number): Pace
     .filter((activity) => activity.type === 'run' && activity.date.startsWith(`${year}-`))
     .sort((a, b) => a.date.localeCompare(b.date))
     .flatMap((activity) => {
-      const paceSecondsPerKm = calculatePaceSecondsPerKm(activity.distanceKm, activity.durationSeconds)
+      const paceSecondsPerKm = calculatePaceSecondsPerKm(
+        activity.distanceKm,
+        activity.durationSeconds,
+      )
 
       return paceSecondsPerKm === null ? [] : [{ date: activity.date, paceSecondsPerKm }]
     })
@@ -38,7 +41,8 @@ export const getPaceAxis = (paces: number[]): PaceAxis => {
 
   const lowest = Math.min(...paces)
   const highest = Math.max(...paces)
-  const step = highest - lowest > COARSE_STEP_THRESHOLD_SECONDS ? COARSE_STEP_SECONDS : FINE_STEP_SECONDS
+  const step =
+    highest - lowest > COARSE_STEP_THRESHOLD_SECONDS ? COARSE_STEP_SECONDS : FINE_STEP_SECONDS
 
   let min = Math.floor(lowest / step) * step
   let max = Math.ceil(highest / step) * step

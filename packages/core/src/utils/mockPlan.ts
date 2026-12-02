@@ -3,8 +3,7 @@ import { generateScheduleDates } from './scheduleDates'
 
 // Temporary — good enough for mock/local data. Replace with real
 // server-issued IDs once the mock data layer goes away.
-const generateId = (): string =>
-  `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`
+const generateId = (): string => `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`
 
 const WORKOUT_NAMES = [
   'Easy run',
@@ -33,7 +32,10 @@ const nextIntensity = (base: Intensity, index: number): Intensity => {
   return order[clamped]
 }
 
-export const generateMockPlan = (input: PlanFormInput, startDate: Date = new Date()): WorkoutPlan => {
+export const generateMockPlan = (
+  input: PlanFormInput,
+  startDate: Date = new Date(),
+): WorkoutPlan => {
   const { weeks, goal, intensity, workoutsPerWeek } = input
   const dates = generateScheduleDates(startDate, workoutsPerWeek, weeks * workoutsPerWeek)
   const workouts: Workout[] = []

@@ -54,7 +54,10 @@ describe('getRunningPaceSeries', () => {
   })
 
   it('skips runs whose pace cannot be computed', () => {
-    const series = getRunningPaceSeries([activity({ distanceKm: 0 }), activity({ durationSeconds: 0 })], 2026)
+    const series = getRunningPaceSeries(
+      [activity({ distanceKm: 0 }), activity({ durationSeconds: 0 })],
+      2026,
+    )
 
     expect(series).toEqual([])
   })
@@ -64,7 +67,10 @@ describe('getRunningPaceSeries', () => {
   })
 
   it('does not mutate the input array', () => {
-    const input = [activity({ id: 'b', date: '2026-05-01' }), activity({ id: 'a', date: '2026-02-01' })]
+    const input = [
+      activity({ id: 'b', date: '2026-05-01' }),
+      activity({ id: 'a', date: '2026-02-01' }),
+    ]
 
     getRunningPaceSeries(input, 2026)
 
@@ -80,7 +86,11 @@ describe('getPaceAxis', () => {
 
   it('switches to 60 s gridlines when the spread is wide', () => {
     // 5:10 .. 9:40 = 270 s spread
-    expect(getPaceAxis([310, 580])).toEqual({ min: 300, max: 600, ticks: [300, 360, 420, 480, 540, 600] })
+    expect(getPaceAxis([310, 580])).toEqual({
+      min: 300,
+      max: 600,
+      ticks: [300, 360, 420, 480, 540, 600],
+    })
   })
 
   it('keeps 30 s gridlines at exactly the spread threshold', () => {
