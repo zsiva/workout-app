@@ -12,6 +12,11 @@
     "dev:mobile-web": "npm run web --workspace=@workout-app/mobile",
     "build": "npm run build --workspace=@workout-app/web",
     "test": "npm run test --workspaces --if-present",
-    "lint": "npm run lint --workspaces --if-present"
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,tsx,js,cjs}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,cjs}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
   }
 }

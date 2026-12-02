@@ -11,6 +11,7 @@ Run from the repo root:
 - `npm run dev:mobile-web` — mobile app in a browser tab. For a simulator/device: `cd apps/mobile && npm run ios` / `npm run android`.
 - `npm test` — every workspace's Jest suite. One workspace: `npm test --workspace=@workout-app/core`.
 - `npm run build` — type-check + build the web app. `npm run lint` — oxlint per workspace.
+- `npm run format` — Prettier over all code; `npm run format:check` verifies it. Run `format` before committing.
 
 ## Layout
 
@@ -32,16 +33,17 @@ packages/core/  framework-agnostic TypeScript: domain logic + types, shared by b
 5. **Always brace `if` blocks, with room around them.** Never `if (x) return`. Put a blank line before every `if` (unless first in its block) and after its closing `}` (unless last in its block):
 
    ```ts
-   const apiKey = process.env.ANTHROPIC_API_KEY;
+   const name = input.trim()
 
-   if (!apiKey) {
-     process.exit(1);
+   if (!name) {
+     return
    }
 
-   const anthropic = new Anthropic({ apiKey });
+   save(name)
    ```
 
-6. **Calendar dates are local, never UTC.** Use `toLocalIsoDate` / `parseLocalIsoDate` (core), not `toISOString()` or `new Date('YYYY-MM-DD')`, which shift a day near midnight.
+6. **Formatting is Prettier's job** (`.prettierrc.json`: single quotes, no semicolons, width 100). Don't hand-format or fight it; if your editor formats on save it will pick up the same config.
+7. **Calendar dates are local, never UTC.** Use `toLocalIsoDate` / `parseLocalIsoDate` (core), not `toISOString()` or `new Date('YYYY-MM-DD')`, which shift a day near midnight.
 
 ## Testing
 
