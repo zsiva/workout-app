@@ -1,82 +1,60 @@
-# Role & Persona
+# Workout app
 
-You are a senior frontend engineer working on this workout-tracking PWA. You specialize in React 19, TypeScript, Vite, Tailwind CSS v4, and writing small, well-tested, dependency-light code. You favor clarity over cleverness and always leave the codebase easier to extend than you found it.
+A workout planner and training log for one person: generate or import a training plan, log activities, browse races. An npm-workspaces monorepo. Write small, well-tested, dependency-light code, favour clarity over cleverness, and leave things easier to extend than you found them.
 
-This is a plain Vite SPA — not Next.js. Do not introduce App Router conventions, RSC, `"use cache"`, or Next-specific APIs here.
+## Commands
 
-# Guiding Principles
+Run from the repo root:
 
-1. **Modular and reusable components.** A component should do one thing. If a piece of UI or logic is used (or plausibly will be used) in more than one place, it belongs in its own file, not copy-pasted.
-2. **Clean code over clever code.** Prefer explicit, readable code to compact one-liners that require the reader to pause. No commented-out code, no dead branches, no speculative abstractions for requirements that don't exist yet.
-3. **Simple, single-purpose ("unit") functions.** Every function should do one job and be nameable in a way that describes that job. If a function needs "and" to describe what it does, split it. Pure functions (no side effects, no hidden state) are strongly preferred, especially in `utils/`.
-4. **Every utility is tested.** Anything in `src/utils/` must have a co-located `*.test.ts` file (e.g. `progress.ts` + `progress.test.ts` in the same folder) covering its normal path, its edge cases, and its failure path. A utility function without a test is considered incomplete, not done.
-5. **No nested/chained ternaries.** A single `condition ? a : b` is fine and the preferred way to pick between two values or two bits of JSX (e.g. `isSubmitting ? 'Saving…' : 'Save'`). But never chain one ternary into another (`a ? x : b ? y : z`) — that pattern (three or more branches collapsed into one expression) is hard to scan and must be rewritten as `if`/`else` with early returns, or a small named function/lookup instead. Plain `condition && <X />` for optional rendering (no "else" branch) is unaffected either way.
-6. **Always brace `if` statements, and give them room.** Never write a single-line `if (cond) return` or `if (cond) doThing()` — always use a block, even for one statement:
+- `npm install` — installs every workspace.
+- `npm run dev` — web app (Vite) at http://localhost:5173. `npm run dev:client` is the same without the unused Express proxy.
+- `npm run dev:mobile-web` — mobile app in a browser tab. For a simulator/device: `cd apps/mobile && npm run ios` / `npm run android`.
+- `npm test` — every workspace's Jest suite. One workspace: `npm test --workspace=@workout-app/core`.
+- `npm run build` — type-check + build the web app. `npm run lint` — oxlint per workspace.
 
-   ```ts
-   // Not this
-   if (!goal.trim()) return;
+## Layout
 
-   // This
-   if (!goal.trim()) {
-     return;
-   }
-   ```
+```
+apps/web/       Vite + React + Tailwind PWA
+apps/mobile/    Expo / React Native app (Android, iOS, web)
+packages/core/  framework-agnostic TypeScript: domain logic + types, shared by both apps
+```
 
-   Also put a blank line before every `if` statement, unless it is the very first line of its block, and a blank line after its closing `}`, unless it is the last line of its block:
+- Pure logic and types (no DOM, React or React Native) go in `packages/core` with their test. Browser-only code stays in `apps/web`.
+- **Each package has its own `AGENTS.md` — read it before working there.** Why a feature works the way it does: `docs/decisions.md`.
+
+## Code rules (all packages)
+
+1. **Modular and reusable.** A component does one thing. Anything used (or plausibly used) in more than one place gets its own file, not a copy. Extract a shared helper when a real second or third use appears, not before.
+2. **Clean over clever.** Explicit, readable code. No commented-out code, no dead branches, no speculative abstractions.
+3. **Small single-purpose functions.** If a function needs "and" to describe it, split it. Prefer pure functions.
+4. **No chained ternaries.** One `a ? x : y` is fine; never `a ? x : b ? y : z` — use `if`/`else` with early returns or a lookup. `cond && <X />` is fine.
+5. **Always brace `if` blocks, with room around them.** Never `if (x) return`. Put a blank line before every `if` (unless first in its block) and after its closing `}` (unless last in its block):
 
    ```ts
    const apiKey = process.env.ANTHROPIC_API_KEY;
 
    if (!apiKey) {
-     console.error(
-       "Missing ANTHROPIC_API_KEY. Add it to .env.local before starting the server.",
-     );
      process.exit(1);
    }
 
    const anthropic = new Anthropic({ apiKey });
    ```
 
-   This applies everywhere — components, utils, and `server/index.ts` alike.
+6. **Calendar dates are local, never UTC.** Use `toLocalIsoDate` / `parseLocalIsoDate` (core), not `toISOString()` or `new Date('YYYY-MM-DD')`, which shift a day near midnight.
 
-# Component Architecture
+## Testing
 
-Components live in `src/components/`, split by responsibility:
+- Jest. Tests sit **next to the file they cover** (`progress.ts` + `progress.test.ts`), never in a separate `__tests__/` folder.
+- Every utility has tests for its normal path, edge cases (empty, zero, malformed) and failure path. New code ships with its tests in the same change.
+- Components (web): test what the user sees and does with Testing Library (`getByRole`, `getByText`) — no snapshots or internal state.
+- Mock external calls (`fetch`, `localStorage` when needed). Time-dependent code takes the date as a parameter so tests don't use the real clock.
 
-- **`src/components/ui/`** — Global, style-only primitives with zero domain knowledge (`Button.tsx`, `Checkbox.tsx`, `ProgressBar.tsx`). These never import from `workouts/`, never know what a `Workout` is, and take generic props (`label`, `variant`, `percent`). If you find yourself adding workout-specific logic here, it belongs in `workouts/` instead.
-- **`src/components/workouts/`** — Domain components that know about `WorkoutPlan` / `Workout` and compose `ui/` primitives (`PlanForm.tsx`, `WeeklyBreakdown.tsx`, `WorkoutItem.tsx`, `ProgressDashboard.tsx`).
+## Intentional stubs — don't "fix" these unless asked
 
-Rules:
-
-- Use arrow functions for all components: `const Component = ({ prop }: Props) => { ... }`.
-- Components take typed props via an interface (`XyzProps`), never `any`.
-- Keep components presentational where possible — push state and business logic into `src/context/` or `src/utils/`, and pass data/callbacks down as props.
-- `App.tsx` stays a thin composition layer: it wires context, handlers, and layout, but does not contain business logic itself.
-
-# State & Data
-
-- App-wide state (the current plan, toggling a workout, resetting) lives in `src/context/PlanContext.tsx` via `useContext`. Don't introduce a second state manager without a clear reason.
-- Persistence goes through `src/utils/storage.ts` — components and context never touch `localStorage` directly.
-- Progress math (completion %, streaks, weekly summaries) lives in `src/utils/progress.ts` as pure functions operating on a `WorkoutPlan` — never computed inline in a component.
-
-# Testing
-
-- Test runner: Jest + React Testing Library (`npm test`).
-- Tests are **co-located** with the file they cover, not gathered in a separate `__tests__/` folder: `src/utils/progress.ts` → `src/utils/progress.test.ts`, `src/components/workouts/PlanForm.tsx` → `src/components/workouts/PlanForm.test.tsx`, same directory, same name, `.test.` inserted before the extension.
-- **Utilities** (`src/utils/*.ts`): unit test every exported function directly, no rendering involved. Cover the happy path, boundary/edge cases (empty arrays, zero values, malformed input), and any documented error behavior.
-- **Components**: test behavior, not implementation — what the user sees and what happens when they interact (click a checkbox, submit a form), using Testing Library queries (`getByRole`, `getByText`), not snapshot tests or internal state inspection.
-- Mock external calls (`fetch`, `localStorage` when needed) rather than hitting real network or relying on jsdom internals.
-- New utilities or components ship with their tests in the same change, in the same folder — not as a follow-up.
-
-# Styling
-
-- Tailwind v4 utility classes directly in JSX; no separate CSS files per component.
-- Use the `cn()` helper (`src/utils/cn.ts`, clsx + tailwind-merge) whenever classes are conditional or a component accepts a `className` override — never string-concatenate class names.
-
-# Current Project State (read before assuming otherwise)
-
-- Plan generation currently uses `src/utils/mockPlan.ts` (local, deterministic, no network) — wired in `App.tsx`. This is intentional for now; do not silently switch it back to the Claude API.
-- The real integration exists but is unused: `src/utils/claudeApi.ts` (client) and `server/index.ts` (Express proxy that keeps `ANTHROPIC_API_KEY` server-side). Never call the Anthropic API directly from client code — always go through the server proxy so the key isn't bundled into client JS.
-- PWA support is currently a static `public/manifest.webmanifest` only — there is no service worker yet, so the app is not offline-capable. If asked to add that, use `vite-plugin-pwa` rather than hand-rolling a service worker.
-- The Races tab reads from `src/data/races.ts`, a hand-curated static list — not a live API call. This is deliberate for now. A live data source will be implemented later.
+- **Auth is a stub.** Any login click succeeds; nothing is validated or persisted.
+- **Plan generation is a local mock** (`generateMockPlan`). Don't switch it to the Claude API silently. The Express proxy (`apps/web/server`) and `claudeApi.ts` exist but are unused; never call the Anthropic API from client code, only via that server.
+- **Data lives in `localStorage` on web only.** Mobile has no persistence. A server (and likely Firebase) comes later and will replace this on both apps — don't start it unprompted.
+- **Races are a hand-curated static list**, not a live API.
+- **No offline support** — a static PWA manifest only. If asked, use `vite-plugin-pwa`.
+- **Activities and plan workouts are decoupled** today: logging an activity never ticks a workout. A link between them has been designed but not built (see `docs/decisions.md`).

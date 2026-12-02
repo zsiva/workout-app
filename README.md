@@ -82,7 +82,7 @@ packages/core/
     utils/           pure helpers (date/duration formatting, plan scheduling, stats, mock plan generation)
 ```
 
-See [AGENTS.md](./AGENTS.md) for the coding conventions and the reasoning behind several architectural decisions in this codebase.
+See [AGENTS.md](./AGENTS.md) for the coding conventions (each package has its own `AGENTS.md` too) and [docs/decisions.md](./docs/decisions.md) for why features work the way they do.
 
 ## Current status
 
