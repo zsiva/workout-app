@@ -4,7 +4,7 @@ export interface Activity {
   id: string
   date: string
   distanceKm: number
-  durationMinutes: number
+  durationSeconds: number
   type: ActivityType
 }
 

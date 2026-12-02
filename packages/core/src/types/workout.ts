@@ -6,8 +6,9 @@ export interface Workout {
   day: number
   date?: string
   name: string
-  duration: number
-  intensity: Intensity
+  // Minutes. Absent on imported plans, whose CSV only has free-text names.
+  duration?: number
+  intensity?: Intensity
   completed: boolean
 }
 
@@ -16,7 +17,7 @@ export interface WorkoutPlan {
   name: string
   duration: number
   goal: string
-  intensity: Intensity
+  intensity?: Intensity
   workouts: Workout[]
   createdAt: string
 }

@@ -1,0 +1,20 @@
+{
+  "name": "@workout-app/core",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/preset-env": "^7.29.7",
+    "@babel/preset-typescript": "^7.29.7",
+    "@types/jest": "^30.0.0",
+    "babel-jest": "^30.5.1",
+    "jest": "^30.5.1",
+    "typescript": "~6.0.2"
+  }
+}

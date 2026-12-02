@@ -2,11 +2,11 @@ import { getLast7DaysStats } from './activityStats'
 import { toLocalIsoDate } from './dateUtils'
 import type { Activity } from '../types/activity'
 
-const makeActivity = (date: string, distanceKm: number, durationMinutes = 30): Activity => ({
+const makeActivity = (date: string, distanceKm: number, durationSeconds = 1800): Activity => ({
   id: date,
   date,
   distanceKm,
-  durationMinutes,
+  durationSeconds,
   type: 'run',
 })
 
@@ -16,15 +16,15 @@ const referenceDate = new Date(2026, 8, 9)
 describe('getLast7DaysStats', () => {
   it('sums distance and duration across the 7-day window ending on the reference date', () => {
     const activities = [
-      makeActivity('2026-09-03', 5, 30),
-      makeActivity('2026-09-06', 3.5, 20),
-      makeActivity('2026-09-09', 2, 15),
+      makeActivity('2026-09-03', 5, 1800),
+      makeActivity('2026-09-06', 3.5, 1200),
+      makeActivity('2026-09-09', 2, 900),
     ]
 
     const stats = getLast7DaysStats(activities, referenceDate)
 
     expect(stats.totalDistanceKm).toBe(10.5)
-    expect(stats.totalDurationMinutes).toBe(65)
+    expect(stats.totalDurationSeconds).toBe(3900)
   })
 
   it('excludes activities from before the 7-day window', () => {
@@ -58,20 +58,20 @@ describe('getLast7DaysStats', () => {
   })
 
   it('attributes each activity to its own day in the breakdown', () => {
-    const stats = getLast7DaysStats([makeActivity('2026-09-06', 3.5, 20)], referenceDate)
+    const stats = getLast7DaysStats([makeActivity('2026-09-06', 3.5, 1200)], referenceDate)
 
     const day = stats.days.find((d) => d.date === '2026-09-06')
-    expect(day).toEqual({ date: '2026-09-06', distanceKm: 3.5, durationMinutes: 20 })
+    expect(day).toEqual({ date: '2026-09-06', distanceKm: 3.5, durationSeconds: 1200 })
 
     const otherDay = stats.days.find((d) => d.date === '2026-09-03')
-    expect(otherDay).toEqual({ date: '2026-09-03', distanceKm: 0, durationMinutes: 0 })
+    expect(otherDay).toEqual({ date: '2026-09-03', distanceKm: 0, durationSeconds: 0 })
   })
 
   it('returns zeros for an empty list', () => {
     const stats = getLast7DaysStats([], referenceDate)
 
     expect(stats.totalDistanceKm).toBe(0)
-    expect(stats.totalDurationMinutes).toBe(0)
+    expect(stats.totalDurationSeconds).toBe(0)
   })
 
   it('rounds the total distance to one decimal place', () => {
@@ -84,9 +84,9 @@ describe('getLast7DaysStats', () => {
     const today = new Date()
     const isoToday = toLocalIsoDate(today)
 
-    const stats = getLast7DaysStats([makeActivity(isoToday, 4, 40)])
+    const stats = getLast7DaysStats([makeActivity(isoToday, 4, 2400)])
 
     expect(stats.totalDistanceKm).toBe(4)
-    expect(stats.totalDurationMinutes).toBe(40)
+    expect(stats.totalDurationSeconds).toBe(2400)
   })
 })
