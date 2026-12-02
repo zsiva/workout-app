@@ -8,7 +8,7 @@ Framework-agnostic TypeScript shared by `apps/web` and `apps/mobile`, imported a
 - Both apps consume the `.ts` source directly through the workspace symlink — there is no build step.
 - `src/index.ts` is a barrel. **Add every new module to it**, or the apps can't import it.
 - Add a new pure utility or type here directly (with its test), not to `apps/web/src/utils` to move later.
-- What stays out: `localStorage` access, `fetch('/api/...')`, Tailwind helpers and the React Contexts. None run in React Native. Don't move them here before mobile's persistence/auth is designed.
+- What stays out: `localStorage` access, Tailwind helpers and the React Contexts. None run in React Native. Don't move them here before mobile's persistence/auth is designed.
 
 ## Layout (`src/`)
 

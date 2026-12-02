@@ -27,7 +27,6 @@ Everything currently runs client-side, persisted to `localStorage` on web (mobil
 - [Jest](https://jestjs.io/) + [React Testing Library](https://testing-library.com/react) — testing (web + core)
 - [oxlint](https://oxc.rs/) — linting
 - `clsx` + `tailwind-merge` — conditional class name composition
-- A minimal [Express](https://expressjs.com/) server (`apps/web/server/`) that proxies to the [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-typescript) — built but not currently wired up (plan generation is mocked for now)
 
 ## Getting started
 
@@ -36,7 +35,7 @@ npm install
 npm run dev
 ```
 
-This starts the web app's Vite dev server (and the unused Express proxy alongside it) at `http://localhost:5173`.
+This starts the web app's Vite dev server at `http://localhost:5173`.
 
 To run the mobile app, use Expo directly from its own workspace:
 
@@ -51,8 +50,8 @@ npm run android
 
 | Script                    | Description                                          |
 | ------------------------- | ----------------------------------------------------- |
-| `npm run dev`              | Web app: Vite dev server + Express proxy together      |
-| `npm run dev:client`       | Web app: Vite dev server only                          |
+| `npm run dev`              | Web app: Vite dev server                               |
+| `npm run dev:client`       | Alias for `npm run dev`                                |
 | `npm run dev:mobile-web`   | Mobile app in a browser tab (`expo start --web`)       |
 | `npm run build`            | Web app: type-check and build for production           |
 | `npm test`                 | Run every workspace's test suite (web + core)          |
@@ -70,8 +69,7 @@ apps/web/
       races/        the races list
       auth/         login screen
     context/         PlanContext, AuthContext
-    utils/           web-only helpers (localStorage persistence, claudeApi client, cn)
-  server/            Express proxy for the Claude API (unused for now)
+    utils/           web-only helpers (localStorage persistence, cn)
 apps/mobile/
   app/               Expo Router screens ((tabs)/ = the 4 tabs, file-based routing)
   components/        RN primitives (Themed Text/View, useColorScheme, ...)
@@ -88,7 +86,7 @@ See [AGENTS.md](./AGENTS.md) for the coding conventions (each package has its ow
 
 A few things are intentionally mocked, simplified, or not yet built, not overlooked:
 
-- **Plan generation** is deterministic/local (`packages/core/src/utils/mockPlan.ts`), not the real Claude API — the Express proxy exists and works, it's just not wired up yet.
+- **Plan generation** is deterministic/local (`packages/core/src/utils/mockPlan.ts`), there is no Claude/AI generation yet.
 - **Login** has no real authentication — any submission (even empty fields) logs you in; nothing is validated or persisted across reloads.
 - **Races** are a hand-curated static list, not fetched live.
 - **Activities** are logged locally (web only) with no server sync.

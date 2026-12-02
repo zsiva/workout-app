@@ -7,7 +7,7 @@ A workout planner and training log for one person: generate or import a training
 Run from the repo root:
 
 - `npm install` — installs every workspace.
-- `npm run dev` — web app (Vite) at http://localhost:5173. `npm run dev:client` is the same without the unused Express proxy.
+- `npm run dev` — web app (Vite) at http://localhost:5173. `npm run dev:client` is an alias.
 - `npm run dev:mobile-web` — mobile app in a browser tab. For a simulator/device: `cd apps/mobile && npm run ios` / `npm run android`.
 - `npm test` — every workspace's Jest suite. One workspace: `npm test --workspace=@workout-app/core`.
 - `npm run build` — type-check + build the web app. `npm run lint` — oxlint per workspace.
@@ -55,7 +55,7 @@ packages/core/  framework-agnostic TypeScript: domain logic + types, shared by b
 ## Intentional stubs — don't "fix" these unless asked
 
 - **Auth is a stub.** Any login click succeeds; nothing is validated or persisted.
-- **Plan generation is a local mock** (`generateMockPlan`). Don't switch it to the Claude API silently. The Express proxy (`apps/web/server`) and `claudeApi.ts` exist but are unused; never call the Anthropic API from client code, only via that server.
+- **Plan generation is a local mock** (`generateMockPlan`). Don't switch it to the Claude API silently. There is no server yet; if AI-generated plans are wanted later, call the API from a server, never from client code (the key would ship in the bundle).
 - **Data lives in `localStorage` on web only.** Mobile has no persistence. A server (and likely Firebase) comes later and will replace this on both apps — don't start it unprompted.
 - **Races are a hand-curated static list**, not a live API.
 - **No offline support** — a static PWA manifest only. If asked, use `vite-plugin-pwa`.

@@ -8,11 +8,5 @@ export default defineConfig({
   server: {
     host: true,
     port: process.env.PORT ? Number(process.env.PORT) : undefined,
-    proxy: {
-      '/api': {
-        target: `http://localhost:${process.env.SERVER_PORT ?? 8787}`,
-        changeOrigin: true,
-      },
-    },
   },
 })

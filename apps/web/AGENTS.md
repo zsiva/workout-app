@@ -41,6 +41,6 @@ Vite + React 19 + TypeScript + Tailwind v4 PWA. A plain SPA — no Next.js, App 
 
 ## Web-only things to know
 
-- `utils/storage.ts` (localStorage), `utils/claudeApi.ts`, `utils/cn.ts` and the Contexts stay here, not in core: none run in React Native as-is.
+- `utils/storage.ts` (localStorage), `utils/cn.ts` and the Contexts stay here, not in core: none run in React Native as-is.
 - `jest.setup.ts` polyfills `Blob.text()` (jsdom lacks it); CSV import reads files with `file.text()`.
-- Dev server proxies `/api` to the unused Express server; set `PORT` to change Vite's port.
+- Set `PORT` to change the Vite dev server's port.
