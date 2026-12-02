@@ -6,8 +6,6 @@ const makeWorkout = (week: number, day: number): Workout => ({
   week,
   day,
   name: 'Run',
-  duration: 30,
-  intensity: 'moderate',
   completed: false,
 })
 

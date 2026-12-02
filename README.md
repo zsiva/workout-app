@@ -1,19 +1,19 @@
 # Workout Plan
 
-A workout-tracking app: create a training plan, check off workouts as you complete them, log real training activities (distance/duration/type), and browse a curated list of upcoming races.
+A workout-tracking app: import a training plan, check off workouts as you complete them, log real training activities (distance/duration/type), and browse a curated list of upcoming races.
 
 This is an npm workspaces monorepo with three packages:
 
 - **`apps/web`** — the original Vite + React + Tailwind Progressive Web App, installable to a phone's home screen.
 - **`apps/mobile`** — a newly scaffolded Expo/React Native app (Android/iOS/web), sharing the same domain logic. Currently has the same 4 tabs stubbed out; only Dashboard and Races pull real shared logic/data so far — see [AGENTS.md](./AGENTS.md) for exact status.
-- **`packages/core`** — framework-agnostic TypeScript (types, plan generation, scheduling, stats, races data) with zero DOM/React Native imports, consumed by both apps as `@workout-app/core`.
+- **`packages/core`** — framework-agnostic TypeScript (types, CSV parsing, stats, pace, races data) with zero DOM/React Native imports, consumed by both apps as `@workout-app/core`.
 
 Everything currently runs client-side, persisted to `localStorage` on web (mobile has no persistence yet) — there is no real backend (see [Current status](#current-status) below).
 
 ## Features
 
 - **Dashboard** — overall plan completion %, current streak, workouts completed, plus a rolling last-7-days activity summary (distance, time, daily breakdown)
-- **Workout Plan** — generates a multi-week training plan (weeks, goal, intensity, workouts/week) and schedules each workout onto real calendar dates; check workouts off as you go; or import a week-by-week plan from a CSV (any language, icons stripped, rest days skipped)
+- **Workout Plan** — import a week-by-week plan from a CSV (any language, icons stripped, rest days skipped) and check workouts off as you go
 - **Activities** — a manual training log, decoupled from the plan (date, distance, duration, type), for tracking what you actually did
 - **Races** — a browsable list of upcoming races
 - Web app installable as a PWA (manifest + icons); login is currently a stub (see below)
@@ -77,7 +77,7 @@ packages/core/
   src/
     types/           Workout, Activity, Race, etc.
     data/            hand-curated races.ts
-    utils/           pure helpers (date/duration formatting, plan scheduling, stats, mock plan generation)
+    utils/           pure helpers (date/duration formatting, CSV parsing, stats, pace)
 ```
 
 See [AGENTS.md](./AGENTS.md) for the coding conventions (each package has its own `AGENTS.md` too) and [docs/decisions.md](./docs/decisions.md) for why features work the way they do.
@@ -86,7 +86,7 @@ See [AGENTS.md](./AGENTS.md) for the coding conventions (each package has its ow
 
 A few things are intentionally mocked, simplified, or not yet built, not overlooked:
 
-- **Plan generation** is deterministic/local (`packages/core/src/utils/mockPlan.ts`), there is no Claude/AI generation yet.
+- **Plans only come from CSV import** — there is no plan generator or creation form.
 - **Login** has no real authentication — any submission (even empty fields) logs you in; nothing is validated or persisted across reloads.
 - **Races** are a hand-curated static list, not fetched live.
 - **Activities** are logged locally (web only) with no server sync.

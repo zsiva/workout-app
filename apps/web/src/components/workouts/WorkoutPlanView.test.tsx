@@ -9,12 +9,8 @@ const samplePlan: WorkoutPlan = {
   id: 'plan-1',
   name: 'Test plan',
   duration: 1,
-  goal: 'test',
-  intensity: 'moderate',
   createdAt: '2026-01-01T00:00:00.000Z',
-  workouts: [
-    { id: 'w1', week: 1, day: 1, name: 'Run', duration: 30, intensity: 'low', completed: false },
-  ],
+  workouts: [{ id: 'w1', week: 1, day: 1, name: 'Run', completed: false }],
 }
 
 const renderView = () =>
@@ -29,19 +25,12 @@ describe('WorkoutPlanView', () => {
     clearPlan()
   })
 
-  it('shows a "Create a plan" button when there is no plan', () => {
+  it('offers only "Import CSV" when there is no plan', () => {
     renderView()
 
     expect(screen.getByText("You don't have a workout plan yet.")).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Create a plan' })).toBeInTheDocument()
-  })
-
-  it('reveals the plan form after clicking "Create a plan"', async () => {
-    renderView()
-
-    await userEvent.click(screen.getByRole('button', { name: 'Create a plan' }))
-
-    expect(screen.getByRole('button', { name: 'Generate plan' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Import CSV' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Create a plan' })).not.toBeInTheDocument()
   })
 
   it('renders the weekly breakdown when a plan already exists', () => {
@@ -50,7 +39,7 @@ describe('WorkoutPlanView', () => {
 
     expect(screen.getByText('Week 1')).toBeInTheDocument()
     expect(screen.getByText('Run')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Create a plan' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Import CSV' })).not.toBeInTheDocument()
   })
 
   describe('importing a plan from CSV', () => {
@@ -62,12 +51,6 @@ describe('WorkoutPlanView', () => {
       )
       await userEvent.click(await screen.findByRole('button', { name: 'Import plan' }))
     }
-
-    it('offers "Import CSV" next to "Create a plan" when there is no plan', () => {
-      renderView()
-
-      expect(screen.getByRole('button', { name: 'Import CSV' })).toBeInTheDocument()
-    })
 
     it('does not offer it once a plan exists (use Start over to replace one)', () => {
       savePlan(samplePlan)
@@ -91,7 +74,7 @@ describe('WorkoutPlanView', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Close' }))
 
       expect(screen.queryByLabelText('CSV file')).not.toBeInTheDocument()
-      expect(screen.getByRole('button', { name: 'Create a plan' })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Import CSV' })).toBeInTheDocument()
     })
 
     it('shows the imported plan by week, saves it, and closes the modal', async () => {

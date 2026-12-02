@@ -5,8 +5,6 @@ const samplePlan: WorkoutPlan = {
   id: 'plan-1',
   name: 'Endurance builder',
   duration: 4,
-  goal: 'build endurance',
-  intensity: 'moderate',
   createdAt: '2026-01-01T00:00:00.000Z',
   workouts: [
     {
@@ -14,8 +12,6 @@ const samplePlan: WorkoutPlan = {
       week: 1,
       day: 1,
       name: 'Easy run',
-      duration: 30,
-      intensity: 'low',
       completed: false,
     },
   ],

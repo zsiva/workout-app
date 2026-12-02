@@ -108,16 +108,13 @@ describe('parsePlanCsv — the plan it builds', () => {
     expect(parse(SAMPLE).plan?.name).toBe('Imported plan')
   })
 
-  it('has no goal or intensity, since the file has neither', () => {
-    expect(plan?.goal).toBe('')
-    expect(plan?.intensity).toBeUndefined()
-  })
-
-  it('creates unchecked workouts with no duration or intensity, and unique ids', () => {
+  it('creates unchecked workouts with exactly the expected fields, and unique ids', () => {
     const workouts = plan?.workouts ?? []
 
     expect(workouts.every((w) => w.completed === false)).toBe(true)
-    expect(workouts.every((w) => !('duration' in w) && !('intensity' in w))).toBe(true)
+    expect(
+      workouts.every((w) => Object.keys(w).sort().join() === 'completed,date,day,id,name,week'),
+    ).toBe(true)
 
     const ids = [plan?.id, ...workouts.map((w) => w.id)]
     expect(new Set(ids).size).toBe(ids.length)

@@ -1,6 +1,6 @@
 # Workout app
 
-A workout planner and training log for one person: generate or import a training plan, log activities, browse races. An npm-workspaces monorepo. Write small, well-tested, dependency-light code, favour clarity over cleverness, and leave things easier to extend than you found them.
+A workout planner and training log for one person: import a training plan, log activities, browse races. An npm-workspaces monorepo. Write small, well-tested, dependency-light code, favour clarity over cleverness, and leave things easier to extend than you found them.
 
 ## Commands
 
@@ -55,8 +55,4 @@ packages/core/  framework-agnostic TypeScript: domain logic + types, shared by b
 ## Intentional stubs — don't "fix" these unless asked
 
 - **Auth is a stub.** Any login click succeeds; nothing is validated or persisted.
-- **Plan generation is a local mock** (`generateMockPlan`). Don't switch it to the Claude API silently. There is no server yet; if AI-generated plans are wanted later, call the API from a server, never from client code (the key would ship in the bundle).
 - **Data lives in `localStorage` on web only.** Mobile has no persistence. A server (and likely Firebase) comes later and will replace this on both apps — don't start it unprompted.
-- **Races are a hand-curated static list**, not a live API.
-- **No offline support** — a static PWA manifest only. If asked, use `vite-plugin-pwa`.
-- **Activities and plan workouts are decoupled** today: logging an activity never ticks a workout. A link between them has been designed but not built (see `docs/decisions.md`).

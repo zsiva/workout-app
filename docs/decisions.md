@@ -21,7 +21,7 @@ Why things work the way they do. This is reference material — it is not loaded
 
 ## Dashboard
 
-- **Activity summary window is the last 7 days ending today** (`getLast7DaysStats`), not a Monday–Sunday week — chosen to match a design reference. This is a different concept from the Monday-indexed calendar week used for plan scheduling; don't unify them.
+- **Activity summary window is the last 7 days ending today** (`getLast7DaysStats`), not a Monday–Sunday week — chosen to match a design reference. This is a different concept from the Monday-first calendar week that plan imports use to place days; don't unify them.
 - Distance is the headline number, total time secondary, plus a per-day distance bar chart. No "+" quick-add button and no streak footer.
 - **Running-pace chart** (hand-written SVG, no chart library): runs only, because pace/km isn't comparable across types; one point per run, oldest first, current year; slower paces plot higher; y-axis snaps to 30 s gridlines (60 s when the spread exceeds 4 min). Points are spaced evenly per run, not by date, so gaps between runs aren't visible.
 - Both cards read the activity list that `ActivityDashboard` loads once.
@@ -38,18 +38,24 @@ Why things work the way they do. This is reference material — it is not loaded
 
 ## Plan CSV import
 
-- "Import CSV" appears only in the "no plan yet" state, beside "Create a plan". The app holds exactly one plan; replacing it goes through "Start over" first, so nothing is overwritten silently.
+- **CSV import is the only way to get a plan** (the generator and "Create a plan" form were removed). "Import CSV" appears only in the "no plan yet" state: the app holds exactly one plan, so replacing it goes through "Start over" first and nothing is overwritten silently.
 - Format: one row per week — week-start date, then Monday…Sunday columns of free text (Monday-first and seven columns are assumed, not read from the header). Delimiter and quoting as above.
 - Day text is kept as written, in any language, minus emoji and symbols. A day is **skipped** when it's blank or `—`-only, or when its **first word** is a rest word (descanso, pausa, pause, rest, repos, ruhe/ruhetag, riposo; accents and case ignored). First word only, so "5×1 km, rest 2 min" is kept. Rest days are counted in the preview; blanks aren't.
 - Dates are the week-start's **Monday + column offset**, so a first row starting on a Friday still puts Friday's text on that Friday. A year-less week start picks the year closest to today for the first week, then rolls into the next year when later weeks pass December. Month names: English and Spanish, plus close Portuguese/Italian/German abbreviations.
 - The header row is the first row whose first cell has no digits (any language); a mangled first date is reported, not swallowed.
-- Plan name = the file name; `goal` is empty. Imported workouts have no duration or intensity, so those fields are optional and shown only when present. `Workout.day` is the weekday (Mon=1…Sun=7) for imported plans and 1…N for generated ones; both sort correctly and nothing displays it.
+- Plan name = the file name. A workout is just `id`, `week`, `day`, optional `date`, `name` and `completed`: the file has no durations, intensities or goal, so the model doesn't either (the badges and fields the old generator needed were removed). `Workout.day` is the weekday (Mon=1…Sun=7); nothing displays it. A plan saved by the removed generator still loads — the extra stored fields are simply ignored.
 
 ## Plans and workouts
 
-- Workout dates come from `scheduleDates`. The weekday pattern per workouts-per-week is a **curated lookup** (3 = Mon/Wed/Fri, 4 = Mon/Wed/Fri/Sun, 5 = Mon–Fri, …) because the specified cases don't fit one formula — extend the table by hand. The first workout is anchored to the start date itself if that weekday is in the pattern, so a plan is never backdated.
-- `generateMockPlan(input, startDate = new Date())` takes the start date so tests don't depend on the clock.
+- **A plan is optional.** Dashboard, Workouts and Races all work without one; each tab handles "no plan" locally, and there is no global "if there's no plan" gate.
 - Progress math (completion %, streak) lives in `progress.ts`. There's deliberately no per-week breakdown on the dashboard (`getWeeklySummary` was removed) — don't add it back unasked.
+
+## Scope and known gaps
+
+- Races are a hand-curated static list (`data/races.ts`), not a live API.
+- No offline support: a static PWA manifest only. If it's added, use `vite-plugin-pwa` rather than a hand-rolled service worker.
+- Mobile has no persistence yet; when storage arrives it should replace the web app's `storage.ts` and mocked auth too, not be mobile-only.
+- Activities and plan workouts are decoupled today (see "Activities" and the section below).
 
 ## Planned, not built: linking activities to workouts
 

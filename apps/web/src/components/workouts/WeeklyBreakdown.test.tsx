@@ -8,8 +8,6 @@ const makeWorkout = (week: number, day: number): Workout => ({
   week,
   day,
   name: `Week ${week} workout`,
-  duration: 30,
-  intensity: 'moderate',
   completed: false,
 })
 
@@ -17,8 +15,6 @@ const makePlan = (weekCount: number): WorkoutPlan => ({
   id: 'plan-1',
   name: 'Test plan',
   duration: weekCount,
-  goal: 'test',
-  intensity: 'moderate',
   createdAt: '2026-01-01T00:00:00.000Z',
   workouts: Array.from({ length: weekCount }, (_, i) => makeWorkout(i + 1, 1)),
 })

@@ -191,7 +191,6 @@ export const parsePlanCsv = (text: string, options: ParsePlanCsvOptions = {}): P
       id: generateId(),
       name: planName,
       duration: weekCount,
-      goal: '',
       workouts,
       createdAt: new Date().toISOString(),
     },

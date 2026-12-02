@@ -8,8 +8,6 @@ const samplePlan: WorkoutPlan = {
   id: 'plan-1',
   name: 'Test plan',
   duration: 1,
-  goal: 'test',
-  intensity: 'moderate',
   createdAt: '2026-01-01T00:00:00.000Z',
   workouts: [],
 }
